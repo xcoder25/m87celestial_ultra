@@ -1,0 +1,6 @@
+{
+  "name": "M87 Intelligence",
+  "description": "Futuristic AI, IoT, Smart City, and Geospatial Intelligence headquarters.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
