@@ -6,10 +6,6 @@ import Header from '@/components/Header';
 import M87BlackHoleCanvas from '@/components/M87BlackHoleCanvas';
 import AboutM87 from '@/components/AboutM87';
 import TeamSection from '@/components/TeamSection';
-import Solutions from '@/components/Solutions';
-import FloodSenseShowcase from '@/components/FloodSenseShowcase';
-import IndustriesGlobe from '@/components/IndustriesGlobe';
-import InnovationLab from '@/components/InnovationLab';
 import TechnologiesOrbit from '@/components/TechnologiesOrbit';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
@@ -223,17 +219,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Core floating solutions grid */}
-      <Solutions />
 
-      {/* FloodSense smart city interactive simulator */}
-      <FloodSenseShowcase />
-
-      {/* Industries dynamic SVG dot projection hub map */}
-      <IndustriesGlobe />
-
-      {/* Classified research lab atmosphere */}
-      <InnovationLab />
 
       {/* Education Programme Highlight Banner */}
       <section className="py-16 relative overflow-hidden bg-slate-50 dark:bg-space-black border-t border-slate-200/80 dark:border-white/5 transition-colors">
