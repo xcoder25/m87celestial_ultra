@@ -27,7 +27,7 @@ const SOLUTIONS: Solution[] = [
     id: 'floodsense',
     icon: CloudRain,
     tagline: 'Predictive Flash Flood AI',
-    description: 'Combines real-time ultrasonic water height sensors, satellite telemetry, and localized meteorology to simulate and mitigate urban flooding 45 minutes ahead of surge.',
+    description: 'Uses real-time water sensors, satellite mapping, and weather forecasts to predict and warn about urban flooding 45 minutes before it starts.',
     tag: 'Infrastructure',
   },
   {
@@ -35,23 +35,23 @@ const SOLUTIONS: Solution[] = [
     id: 'safecity',
     icon: ShieldCheck,
     tagline: 'Municipal Multi-Sensor Protection',
-    description: 'State-level multi-sensor tracking and real-time incident localization, integrated with automated alert dispatchers for regional fire, safety, and police command nodes.',
+    description: 'Tracks safety sensors in real-time, finds where issues are happening instantly, and automatically alerts emergency services like fire, safety, and police.',
     tag: 'Public Safety',
   },
   {
     title: 'CityVision™',
     id: 'cityvision',
     icon: Eye,
-    tagline: 'Computer Vision Core',
-    description: 'High-performance edge video stream analytics to dynamically monitor traffic patterns, recognize lane obstructions, track public safety anomalies, and analyze crowd flow.',
+    tagline: 'Smart Camera Core',
+    description: 'Uses smart camera technology to monitor traffic, spot road blockages, identify safety issues, and see how crowds are moving.',
     tag: 'Computer Vision',
   },
   {
     title: 'Smart Waste™',
     id: 'smartwaste',
     icon: Trash2,
-    tagline: 'Ultrasonic Fill Logistics',
-    description: 'Ultrasonic volume fill monitors deployed across urban waste networks, routing heavy service vehicle dispatches automatically based on dynamic predictive demand.',
+    tagline: 'Smart Fill Logistics',
+    description: 'Checks waste levels using sensors, and automatically plans the best trash pickup routes to save time and resources.',
     tag: 'Logistics',
   },
   {
@@ -59,7 +59,7 @@ const SOLUTIONS: Solution[] = [
     id: 'envintel',
     icon: Wind,
     tagline: 'Atmospheric & Climate Telemetry',
-    description: 'High-density microclimate stations tracking PM2.5, carbon profiles, soil moisture, and coastal salinity to provide sovereign climate resilience and modeling.',
+    description: 'Uses weather stations to track air quality, carbon levels, soil moisture, and water salt levels to help cities prepare for climate changes.',
     tag: 'Ecology',
   },
   {
@@ -67,7 +67,7 @@ const SOLUTIONS: Solution[] = [
     id: 'digitaltwin',
     icon: Activity, // Substituting Map3d if it is not in the older lucide pack
     tagline: '3D Real-time Virtualization',
-    description: 'Photorealistic, interactive 3D digital replicas of city grids, airports, and industrial complexes. Feeds live IoT metrics directly into the immersive geometry.',
+    description: 'Creates detailed, 3D digital models of cities, airports, and industrial areas that show live data from real-world sensors.',
     tag: 'Simulation',
   },
   {
@@ -75,16 +75,16 @@ const SOLUTIONS: Solution[] = [
     id: 'aisurv',
     icon: Cpu,
     tagline: 'Intelligent Boundary Guard',
-    description: 'Thermal and computer vision algorithms tracking sensitive borders, pipeline corridors, and railway limits to intercept anomalies without human fatigue.',
+    description: 'Uses smart cameras and heat sensors to monitor borders, pipelines, and train tracks to detect unusual activity automatically.',
     tag: 'Security',
   },
   {
     title: 'Enterprise AI Core',
     id: 'enterpriseai',
     icon: Bot,
-    tagline: 'Confidential Enterprise Computing',
-    description: 'Private-cloud LLM and agentic workflows tuned to process gigabytes of government documentation, logs, and satellite data securely, guaranteeing absolute privacy.',
-    tag: 'Sovereign LLM',
+    tagline: 'Secure Enterprise Computing',
+    description: 'Provides secure AI assistants to help search and analyze large amounts of documents, logs, and map data with complete privacy.',
+    tag: 'Secure AI',
   },
 ];
 
@@ -105,11 +105,11 @@ export default function Solutions() {
               [SYSTEM PORTFOLIO]
             </span>
             <h2 className="text-3xl md:text-5xl font-display font-medium tracking-tight text-cosmic-white">
-              Sovereign Operational Platforms
+              Our Core Services
             </h2>
           </div>
           <p className="text-cosmic-white/70 max-w-md font-sans text-sm md:text-base">
-            M87 develops high-durability software solutions designed to run in private cloud architectures, ensuring absolute system reliability, scalability, and structural data sovereignty.
+            M87 develops high-reliability software designed to run securely, ensuring absolute performance, scale, and complete data ownership.
           </p>
         </div>
 
@@ -158,7 +158,7 @@ export default function Solutions() {
                   
                   {/* Action Link */}
                   <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold tracking-wider uppercase pt-4 border-t border-slate-200/80 dark:border-white/5 group-hover:gap-2 transition-all">
-                    Initialize System <ArrowRight className="w-3 h-3" />
+                    Learn More <ArrowRight className="w-3 h-3" />
                   </div>
                 </div>
 

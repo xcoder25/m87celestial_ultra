@@ -13,7 +13,7 @@ const SUGGESTED_PROMPTS = [
   "What is FloodSense?",
   "Tell me about M87's tech stack",
   "How do you process satellite imagery?",
-  "What is sovereign cloud infrastructure?"
+  "What is secure cloud hosting?"
 ];
 
 export default function M87Chatbot() {
@@ -21,7 +21,7 @@ export default function M87Chatbot() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: 'assistant',
-      content: "Greetings. This is the M87 Sovereign Intelligence node. How may I assist you with our digital infrastructure, FloodSense smart city grids, or computer vision operations today?"
+      content: "Hello! I am the M87 AI assistant. How can I help you with our website, the FloodSense water sensors, or our smart camera tools today?"
     }
   ]);
   const [inputValue, setInputValue] = useState('');
@@ -81,13 +81,13 @@ export default function M87Chatbot() {
       setMessages(prev => [...prev, { role: 'assistant', content: data.text }]);
     } catch (error) {
       console.error(error);
-      setMessages(prev => [
-        ...prev,
-        {
-          role: 'assistant',
-          content: "System transmission interrupted. Please verify connection and re-initiate query."
-        }
-      ]);
+        setMessages(prev => [
+          ...prev,
+          {
+            role: 'assistant',
+            content: "Connection error. Please check your internet connection and try sending your message again."
+          }
+        ]);
     } finally {
       setIsLoading(false);
     }
@@ -158,7 +158,7 @@ export default function M87Chatbot() {
               exit={{ opacity: 0, scale: 0.9 }}
               className="px-3 py-1.5 rounded-lg bg-orange-energy text-space-black font-mono text-[10px] font-bold tracking-wider uppercase shadow-lg shadow-orange-energy/20 border border-orange-energy/30 pointer-events-none mb-1 mr-1"
             >
-              Signal Received
+              New Message
             </motion.div>
           )}
         </AnimatePresence>
@@ -205,7 +205,7 @@ export default function M87Chatbot() {
                 </div>
                 <div>
                   <h3 className="text-xs font-mono font-bold text-cosmic-white tracking-widest uppercase flex items-center gap-2">
-                    M87 SOVEREIGN AI
+                    M87 AI ASSISTANT
                   </h3>
                   <div className="flex items-center gap-1.5 mt-0.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
@@ -264,7 +264,7 @@ export default function M87Chatbot() {
                     <Loader2 className="w-3.5 h-3.5 animate-spin" />
                   </div>
                   <div className="p-3.5 rounded-xl bg-white/5 border border-white/5 rounded-tl-none flex items-center gap-2">
-                    <span className="text-[10px] font-mono text-cosmic-white/40 uppercase tracking-widest">Sovereign processing...</span>
+                    <span className="text-[10px] font-mono text-cosmic-white/40 uppercase tracking-widest">Thinking...</span>
                   </div>
                 </div>
               )}
@@ -294,7 +294,7 @@ export default function M87Chatbot() {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 disabled={isLoading}
-                placeholder="Query Sovereign Intelligence Node..."
+                placeholder="Type your question here..."
                 className="flex-1 bg-white/[0.03] border border-white/5 rounded-xl px-4 py-2.5 text-xs text-cosmic-white placeholder:text-cosmic-white/30 focus:outline-none focus:border-orange-energy/40 transition-colors duration-300 disabled:opacity-50"
               />
               <button

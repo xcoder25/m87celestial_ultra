@@ -9,9 +9,9 @@ import { ShieldCheck, MapPin, Globe, Award, ArrowRight, Building, CheckCircle2 }
 
 export default function AboutPage() {
   const globalNodes = [
-    { name: 'West Africa Sovereign Node', location: 'Victoria Island, Lagos, Nigeria', type: 'Primary Regional Hub' },
-    { name: 'Gulf & Energy Node', location: 'Al Maryah Island, Abu Dhabi, UAE', type: 'Strategic Energy & Defense Hub' },
-    { name: 'Satellite Uplink Array', location: 'Polar Orbit constellation via Sentinel-1 API', type: 'Geospatial Radar Mesh' },
+    { name: 'West Africa Office', location: 'Victoria Island, Lagos, Nigeria', type: 'Primary Regional Hub' },
+    { name: 'Gulf & Energy Office', location: 'Al Maryah Island, Abu Dhabi, UAE', type: 'Strategic Energy & Defense Hub' },
+    { name: 'Satellite Data Network', location: 'Polar Orbit constellation via Sentinel-1 API', type: 'Global Radar Coverage' },
   ];
 
   return (
@@ -28,7 +28,7 @@ export default function AboutPage() {
           <div className="text-center max-w-3xl mx-auto space-y-6">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-orange-energy text-xs font-mono tracking-widest uppercase shadow-sm">
               <ShieldCheck className="w-3.5 h-3.5" />
-              Sovereign Mission &amp; Governance
+              Our Mission &amp; Leadership
             </span>
 
             <h1 className="text-4xl md:text-6xl font-display font-medium tracking-tight leading-tight">
@@ -36,7 +36,7 @@ export default function AboutPage() {
             </h1>
 
             <p className="text-cosmic-white/70 text-base md:text-lg font-sans leading-relaxed">
-              Named after the supermassive black hole at the center of galaxy Messier 87, we represent extreme computational gravitational pull—synthesizing raw planetary sensor data into predictive sovereign action.
+              Named after the supermassive black hole at the center of the Messier 87 galaxy, we pull together vast amounts of sensor data from across the globe and turn it into clear, predictive insights for decision-makers.
             </p>
           </div>
 
@@ -49,7 +49,7 @@ export default function AboutPage() {
           {/* Operational Headquarters Matrix */}
           <div className="space-y-8 pt-8 border-t border-slate-200 dark:border-white/10">
             <h2 className="text-2xl md:text-3xl font-display font-bold text-center">
-              Global Node Locations &amp; Regional Command
+              Our Locations &amp; Operations Areas
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -71,13 +71,13 @@ export default function AboutPage() {
               Partner With M87 Intelligence
             </h3>
             <p className="text-sm text-cosmic-white/70 max-w-xl mx-auto font-sans">
-              Deploy sovereign telemetry nodes in your municipality or nation.
+              Install our smart sensors in your city or region.
             </p>
             <a 
               href="/contact" 
               className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-orange-energy text-white dark:text-space-black text-xs font-mono uppercase font-bold tracking-widest hover:bg-orange-energy/90 transition-all shadow-lg"
             >
-              Contact Sovereign Taskforce <ArrowRight className="w-4 h-4" />
+              Contact Our Team <ArrowRight className="w-4 h-4" />
             </a>
           </div>
 

@@ -27,21 +27,21 @@ const PARTNERS = [
 // High-integrity Testimonials
 const TESTIMONIALS = [
   {
-    quote: "M87's FloodSense gave our disaster response teams 45 minutes of precise, predictive lead time during the record surges. It is an indispensable sovereign utility.",
+    quote: "M87's FloodSense gave our disaster response teams 45 minutes of warning time before record floods. It is an essential public service.",
     author: "Engr. Olufemi Martins",
     role: "Director of Urban Resilience",
     agency: "Lagos State Infrastructure Command",
     icon: Building
   },
   {
-    quote: "The Digital Twin platform combined with edge computer vision transformed our vessel berth clearance. A masterclass in high-availability cyber-physical engineering.",
+    quote: "Their virtual 3D port map combined with smart cameras transformed how we clear incoming ships. It is a great example of reliable technology in action.",
     author: "Al-Mansoori J.A.",
     role: "Director of Maritime Operations",
     agency: "Abu Dhabi Port Authority",
     icon: Anchor
   },
   {
-    quote: "Absolute reliability, complete data sovereignty, and robust multi-sensor correlation. M87 is the high-integrity partner national networks need.",
+    quote: "Absolute reliability, complete data control, and highly reliable sensor systems. M87 is the secure partner our national networks need.",
     author: "Col. S. Tukur (Rtd)",
     role: "Technical Advisor",
     agency: "National Security & Threat Command",
@@ -126,7 +126,7 @@ export default function Home() {
             transition={{ duration: 1.2, delay: 0.8 }}
             className="text-cosmic-white/65 max-w-3xl mx-auto font-sans text-sm md:text-lg tracking-wide leading-relaxed"
           >
-            Artificial Intelligence • Smart Cities • IoT • Computer Vision • Geospatial Intelligence • Digital Infrastructure
+            Artificial Intelligence • Smart Cities • Internet of Things (IoT) • Smart Cameras • Map-based Insights • Modern Digital Systems
           </motion.p>
 
           {/* Call to action buttons */}
@@ -140,13 +140,13 @@ export default function Home() {
               href="/solutions"
               className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-orange-energy text-white dark:text-space-black text-xs font-mono font-bold uppercase tracking-wider hover:bg-orange-energy/90 transition-all cursor-pointer shadow-lg shadow-orange-energy/20 flex items-center justify-center gap-2"
             >
-              Explore Sovereign Platforms <ArrowRight className="w-4 h-4" />
+              Explore Our Services <ArrowRight className="w-4 h-4" />
             </a>
             <a 
               href="/contact"
               className="w-full sm:w-auto px-8 py-3.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-cosmic-white text-xs font-mono font-bold uppercase tracking-wider hover:border-orange-energy/40 hover:bg-orange-energy/10 hover:text-orange-energy transition-all cursor-pointer flex items-center justify-center gap-2 shadow-sm"
             >
-              Request Executive Presentation
+              Request a Presentation / Consultation
             </a>
           </motion.div>
 
@@ -167,7 +167,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="text-center mb-6">
             <span className="text-[10px] font-mono text-cosmic-white/60 tracking-widest uppercase">
-              ACTIVE STATE-LEVEL INTEGRATIONS &amp; RESEARCH PARTNERS
+              ACTIVE PARTNERS &amp; INTEGRATIONS
             </span>
           </div>
           
@@ -193,7 +193,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-6 space-y-12">
           <div className="text-center max-w-2xl mx-auto space-y-3">
             <span className="text-xs font-mono text-orange-energy tracking-widest uppercase font-bold">[MULTI-PAGE DIRECTORY]</span>
-            <h2 className="text-3xl md:text-5xl font-display font-medium text-cosmic-white">Explore M87 Systems</h2>
+            <h2 className="text-3xl md:text-5xl font-display font-medium text-cosmic-white">Explore M87 Solutions</h2>
             <p className="text-sm text-cosmic-white/70">Access dedicated deep-dive portals for our platforms, hardware labs, and operational dashboards.</p>
           </div>
 
@@ -203,7 +203,7 @@ export default function Home() {
                 <Layers className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Solutions Catalog</h3>
-              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Full 8-platform portfolio breakdown for sovereign smart city deployment.</p>
+              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Full breakdown of our 8 main services for smart city setups.</p>
               <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Explore Solutions <ArrowRight className="w-3 h-3" /></div>
             </a>
 
@@ -212,7 +212,7 @@ export default function Home() {
                 <Sparkles className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Robotics &amp; AI Academy</h3>
-              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Sovereign training curricula, hardware kits, and K-12 private school integrations.</p>
+              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Structured lessons, robotics kits, and programs for private schools.</p>
               <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Explore Academy <ArrowRight className="w-3 h-3" /></div>
             </a>
 
@@ -221,7 +221,7 @@ export default function Home() {
                 <ShieldCheck className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Our Sovereign Charter</h3>
-              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Learn about our state-level data security protocols and leadership team.</p>
+              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Learn about our strict data security rules and leadership team.</p>
               <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Read Our Story <ArrowRight className="w-3 h-3" /></div>
             </a>
 
@@ -230,7 +230,7 @@ export default function Home() {
                 <Play className="w-6 h-6" />
               </div>
               <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Client Command Portal</h3>
-              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Request executive presentation, secure consultation, or sign in as administrator.</p>
+              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Request a presentation, book a secure meeting, or log in as an administrator.</p>
               <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Get In Touch <ArrowRight className="w-3 h-3" /></div>
             </a>
           </div>
@@ -251,7 +251,7 @@ export default function Home() {
               Bridging Enterprise AI with Primary &amp; Secondary Education
             </h2>
             <p className="text-cosmic-white/70 font-sans text-sm md:text-base leading-relaxed">
-              We are expanding our sovereign technology footprint to private schools, providing certified curricula, hands-on robotics kits, and facilitator orientation for the next generation of engineers.
+              We are bringing our technology and AI research to private schools—offering lesson plans, hands-on robotics kits, and teacher training for future engineers.
             </p>
           </div>
           <div className="shrink-0">
@@ -259,7 +259,7 @@ export default function Home() {
               href="/education"
               className="px-8 py-4 rounded-full bg-orange-energy text-white dark:text-space-black text-xs font-mono font-bold uppercase tracking-wider hover:bg-orange-energy/90 transition-all flex items-center gap-2 shadow-lg shadow-orange-energy/10"
             >
-              Explore Education Programme <ArrowRight className="w-4 h-4" />
+              Explore Education Program <ArrowRight className="w-4 h-4" />
             </a>
           </div>
         </div>
@@ -284,7 +284,7 @@ export default function Home() {
               Validated by Authority
             </h2>
             <p className="text-cosmic-white/70 max-w-2xl mx-auto font-sans text-base">
-              Listen to the feedback from state disaster response commissioners, sovereign maritime planners, and infrastructure directors.
+              Read feedback from local emergency teams, harbor planners, and infrastructure directors.
             </p>
           </div>
 

@@ -24,7 +24,7 @@ export const INITIAL_TEAM_MEMBERS: TeamMember[] = [
     id: '1',
     name: 'Rotimi Adeyemi',
     role: 'Founder & Chief Executive Officer',
-    bio: 'Pioneered sovereign intelligence platforms for infrastructure & defense across West Africa and the Gulf region.',
+    bio: 'Led the development of secure software and AI solutions for public systems in West Africa and the Gulf region.',
     avatarBg: 'from-orange-500/20 to-purple-600/20 border-orange-500/30 text-orange-500',
     initials: 'RA',
     linkedin: 'https://linkedin.com',
@@ -36,7 +36,7 @@ export const INITIAL_TEAM_MEMBERS: TeamMember[] = [
     id: '2',
     name: 'Damilola Afolabi',
     role: 'Chief Technology Officer',
-    bio: 'Architected FloodSense™ geospatial fluid engines & low-latency edge AI hardware integrations.',
+    bio: 'Created the FloodSense AI system and designed the smart sensors that track water levels instantly.',
     avatarBg: 'from-blue-500/20 to-cyan-500/20 border-blue-500/30 text-blue-500',
     initials: 'DA',
     linkedin: 'https://linkedin.com',
@@ -47,7 +47,7 @@ export const INITIAL_TEAM_MEMBERS: TeamMember[] = [
     id: '3',
     name: 'Yusuf Al-Rashid',
     role: 'Managing Director, Gulf Operations',
-    bio: 'Oversees digital twin & energy grid telemetry partnerships across Abu Dhabi and UAE municipal hubs.',
+    bio: 'Leads our 3D map modeling and power grid monitoring projects with cities in Abu Dhabi and the UAE.',
     avatarBg: 'from-amber-500/20 to-orange-600/20 border-amber-500/30 text-amber-500',
     initials: 'YA',
     linkedin: 'https://linkedin.com',
@@ -58,7 +58,7 @@ export const INITIAL_TEAM_MEMBERS: TeamMember[] = [
     id: '4',
     name: 'Amina Okonkwo',
     role: 'Lead AI Research & CV Engineer',
-    bio: 'Specializes in synthetic aperture radar (SAR) elevation modeling & micro-neural chip inference models.',
+    bio: 'Specializes in satellite radar mapping and building highly efficient AI models that run on small devices.',
     avatarBg: 'from-emerald-500/20 to-teal-600/20 border-emerald-500/30 text-emerald-500',
     initials: 'AO',
     linkedin: 'https://linkedin.com',
@@ -69,7 +69,7 @@ export const INITIAL_TEAM_MEMBERS: TeamMember[] = [
     id: '5',
     name: 'Taiwo Bankole',
     role: 'Head of Education & Robotics',
-    bio: 'Directs K-12 AI & physical computing initiatives, empowering the next generation of engineers.',
+    bio: 'Leads AI and robotics classes for schools, preparing students to become future engineers.',
     avatarBg: 'from-rose-500/20 to-pink-600/20 border-rose-500/30 text-rose-500',
     initials: 'TB',
     linkedin: 'https://linkedin.com',
@@ -80,7 +80,7 @@ export const INITIAL_TEAM_MEMBERS: TeamMember[] = [
     id: '6',
     name: 'Chidi Eze',
     role: 'Senior Geospatial Scientist',
-    bio: 'Leads satellite sensor stream alignment & 3D urban hydraulic flood vectoring models.',
+    bio: 'Leads projects that connect satellite feeds with 3D water flow maps to track flood paths.',
     avatarBg: 'from-indigo-500/20 to-violet-600/20 border-indigo-500/30 text-indigo-500',
     initials: 'CE',
     linkedin: 'https://linkedin.com',
@@ -117,13 +117,13 @@ export default function TeamSection() {
         {/* Section Heading */}
         <div className="text-center mb-16">
           <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-energy/10 border border-orange-energy/20 text-orange-energy text-xs font-mono mb-4 tracking-wider uppercase">
-            <Users className="w-3.5 h-3.5" /> SOVEREIGN LEADERSHIP
+            <Users className="w-3.5 h-3.5" /> OUR LEADERSHIP
           </span>
           <h2 className="text-4xl md:text-5xl font-display font-medium tracking-tight text-cosmic-white mb-4">
             The Engineers &amp; Visionaries Behind M87
           </h2>
           <p className="text-cosmic-white/70 max-w-2xl mx-auto font-sans text-base md:text-lg">
-            A cross-disciplinary team of artificial intelligence researchers, geospatial scientists, embedded hardware engineers, and sovereign technology architects.
+            A team of AI researchers, map scientists, hardware engineers, and secure system designers.
           </p>
         </div>
 

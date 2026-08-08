@@ -25,7 +25,7 @@ interface ContactNode {
 const OFFICE_NODES: ContactNode[] = [
   {
     city: 'Lagos',
-    region: 'West Africa Sovereign Node',
+    region: 'West Africa Office',
     address: 'Adetokunbo Ademola St, Victoria Island, Lagos, Nigeria',
     phone: '+234 706 653 8818',
     coords: '6.4281° N, 3.4219° E',
@@ -90,7 +90,7 @@ export default function ContactSection() {
     setIsDownloading(true);
     setTimeout(() => {
       setIsDownloading(false);
-      alert('Securely downloaded: M87_Intelligence_Company_Profile_2026.pdf (4.8MB - Signed via sovereign SHA-256 key)');
+      alert('Securely downloaded: M87_Intelligence_Company_Profile_2026.pdf (4.8MB)');
     }, 2000);
   };
 
@@ -107,10 +107,10 @@ export default function ContactSection() {
             <Building2 className="w-3.5 h-3.5" /> SECURE COMMUNICATION
           </span>
           <h2 className="text-4xl md:text-5xl font-display font-medium tracking-tight text-cosmic-white mb-4">
-            Initialize Project Inquiry
+            Contact Us
           </h2>
           <p className="text-cosmic-white/70 max-w-2xl mx-auto font-sans text-base md:text-lg">
-            M87 Intelligence builds custom enterprise software, deploys state-of-the-art AI systems, and engineers advanced smart IoT hardware solutions—with FloodSense representing one of our pioneering public utility deployments.
+            M87 Intelligence builds custom software, deploys smart AI systems, and creates advanced IoT hardware—with FloodSense representing one of our first public utility projects.
           </p>
         </div>
 
@@ -124,7 +124,7 @@ export default function ContactSection() {
               
               <div className="flex items-center gap-2 text-xs font-mono text-orange-energy uppercase tracking-widest border-b border-slate-200/80 dark:border-white/5 pb-4 font-bold">
                 <Calendar className="w-4 h-4 text-orange-energy" /> 
-                Schedule Sovereign Presentation Briefing
+                Schedule a Presentation
               </div>
 
               {formSubmitted ? (
@@ -133,9 +133,9 @@ export default function ContactSection() {
                     <CheckCircle2 className="w-10 h-10 animate-bounce" />
                   </div>
                   <div className="space-y-1">
-                    <h4 className="text-lg font-display font-bold text-cosmic-white">BRIEFING INITIATED SUCCESSFULLY</h4>
+                    <h4 className="text-lg font-display font-bold text-cosmic-white">MESSAGE SENT SUCCESSFULLY</h4>
                     <p className="text-sm text-cosmic-white/70 leading-relaxed max-w-sm">
-                      Our Executive Operations team has registered your secure dispatch. An operational advisor will verify your organization credentials within 12 business hours.
+                      Our team has received your message. A representative will get back to you within 12 hours.
                     </p>
                   </div>
                 </div>
@@ -145,11 +145,11 @@ export default function ContactSection() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* Name */}
                     <div className="space-y-2">
-                      <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Full Delegate Name</label>
+                      <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Full Name</label>
                       <input 
                         type="text" 
                         required
-                        placeholder="Dr. David Alao"
+                        placeholder="David Alao"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
@@ -157,10 +157,10 @@ export default function ContactSection() {
                     </div>
                     {/* Organization */}
                     <div className="space-y-2">
-                      <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Agency / Organization</label>
+                      <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Company / Organization</label>
                       <input 
                         type="text" 
-                        placeholder="Ministry of Spatial Development"
+                        placeholder="Organization Name"
                         value={formData.org}
                         onChange={(e) => setFormData({ ...formData, org: e.target.value })}
                         className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
@@ -170,11 +170,11 @@ export default function ContactSection() {
 
                   {/* Email */}
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Secure Corporate Email</label>
+                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Email Address</label>
                     <input 
                       type="email" 
                       required
-                      placeholder="alao@ministry.gov.ng"
+                      placeholder="alao@organization.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
@@ -183,27 +183,27 @@ export default function ContactSection() {
 
                   {/* Primary Solutions Interest */}
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Primary Platform Area</label>
+                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Select Area of Interest</label>
                     <select 
                       value={formData.interest}
                       onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all cursor-pointer font-sans"
                     >
-                      <option value="custom_software" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Custom Enterprise Software Engineering</option>
-                      <option value="ai_systems" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Artificial Intelligence & LLM Solutions</option>
-                      <option value="iot_hardware" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Smart IoT & Hardware Projects</option>
-                      <option value="floodsense" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">FloodSense™ Flash Flood AI</option>
-                      <option value="safecity" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">SafeCity™ Multi-Sensor Platform</option>
-                      <option value="cityvision" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">CityVision™ Computer Vision Core</option>
+                      <option value="custom_software" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Custom Software Development</option>
+                      <option value="ai_systems" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">AI and Language Model Solutions</option>
+                      <option value="iot_hardware" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Smart Devices &amp; Hardware Projects</option>
+                      <option value="floodsense" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">FloodSense™ Water Level &amp; Flood Alert System</option>
+                      <option value="safecity" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">SafeCity™ Smart Safety System</option>
+                      <option value="cityvision" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">CityVision™ Smart Traffic &amp; Camera System</option>
                     </select>
                   </div>
 
                   {/* Notes */}
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Executive Briefing Brief</label>
+                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Message / Project Details</label>
                     <textarea 
                       rows={4}
-                      placeholder="Detail local challenges, existing drainage sensors, and primary logistical goals..."
+                      placeholder="Tell us about your needs, current challenges, or project goals..."
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
                       className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all font-sans"
@@ -214,7 +214,7 @@ export default function ContactSection() {
                     type="submit"
                     className="w-full py-3.5 rounded-xl bg-orange-energy text-white dark:text-space-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-orange-energy/90 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-orange-energy/20"
                   >
-                    <ShieldCheck className="w-4 h-4" /> Schedule Secure Briefing
+                    <ShieldCheck className="w-4 h-4" /> Send Message
                   </button>
 
                 </form>
@@ -311,7 +311,7 @@ export default function ContactSection() {
                   Corporate Prospectus
                 </h3>
                 <p className="text-xs text-cosmic-white/60 leading-relaxed font-sans">
-                  Review complete platform architecture blueprints, sub-meter satellite validation data, and security rules. Digital SHA-256 certificate signed.
+                  Review our platform details, satellite technology, and safety rules.
                 </p>
               </div>
 

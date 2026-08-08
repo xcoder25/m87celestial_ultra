@@ -33,15 +33,15 @@ const PROJECTS: Project[] = [
     title: 'Lekki Peninsula FloodSense™ Deployment',
     client: 'Lagos State Government',
     location: 'Lagos, Nigeria',
-    tagline: 'Predictive urban drainage automation protecting 3.5 million residents.',
+    tagline: 'Smart drainage system to predict floods, protecting 3.5 million residents.',
     stats: [
       { label: 'Warning Lead Time', value: '45 Minutes' },
       { label: 'Sensors Deployed', value: '2,400 Nodes' },
       { label: 'Damage Reductions', value: '74% Average' }
     ],
-    impact: 'Protected low-lying coastal arterial roadways during the 2024 heavy monsoon, allowing municipal emergency services to route bypasses 35 minutes before major water pooling occurred.',
-    technologies: ['LoRaWAN Flow Meters', 'PyTorch GeoSpatial Networks', 'Cellular Broadcast API', 'Sovereign Cloud Node'],
-    results: 'Zero human casualties in zones with active sensor meshes and over 1,200 emergency alerts successfully dispatched to local residents.',
+    impact: 'Protected low-lying coastal main roads during the heavy rains of 2024, helping emergency services reroute traffic 35 minutes before floods occurred.',
+    technologies: ['Long-range Flow Meters', 'AI Map Predictors', 'Automated Text Alerts', 'Secure Cloud Systems'],
+    results: 'Zero casualties in zones with active sensors, and over 1,200 emergency alerts successfully sent to local residents.',
     imageUrl: 'https://images.unsplash.com/photo-1547841243-eacb14453cd9?auto=format&fit=crop&q=80&w=600', // Cityscape backdrop placeholder
   },
   {
@@ -49,15 +49,15 @@ const PROJECTS: Project[] = [
     title: 'Apapa Port Autonomous Berthing Core',
     client: 'National Ports & Maritime Authority',
     location: 'Apapa Harbor, Nigeria',
-    tagline: 'Computer vision platform automating container flow and vessel berth timing.',
+    tagline: 'Smart camera system automating port container flow and ship docking times.',
     stats: [
       { label: 'Turnaround Time', value: '-32% Faster' },
       { label: 'Active Cameras', value: '840 Edge Streams' },
       { label: 'Daily Cargo Volume', value: '18,500 TEU' }
     ],
-    impact: 'Orchestrated the continuous alignment of heavy gantry crane dispatching based on automated visual tracking of approaching container ships, completely removing 12 hours of manual clearance delays.',
-    technologies: ['YOLOv10 Edge Vision', '5G Network Slices', 'Navier-Stokes Port Simulation', 'Digital Twin Engine'],
-    results: 'Apapa Port successfully handled the highest container volume in its history with a 45% reduction in terrestrial harbor truck congestion.',
+    impact: 'Coordinated the loading and unloading of cargo cranes using smart cameras tracking incoming container ships, eliminating 12 hours of wait times.',
+    technologies: ['Smart Cameras', 'Fast 5G Networks', 'Port Activity Simulator', '3D Virtual Model'],
+    results: 'Apapa Port successfully handled the highest container volume in its history with a 45% reduction in local traffic congestion.',
     imageUrl: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=600', // Port crane backdrop placeholder
   },
   {
@@ -65,15 +65,15 @@ const PROJECTS: Project[] = [
     title: 'Sovereign Grid Telemetry Phase II',
     client: 'Federal Energy & Grid Corporation',
     location: 'Abuja Capital Territory, Nigeria',
-    tagline: 'Real-time thermal monitoring of national high-voltage transmission lines.',
+    tagline: 'Real-time temperature monitoring of national power lines.',
     stats: [
       { label: 'Active Transformers', value: '12,500 Monitored' },
       { label: 'Outage Prediction', value: '99.4% Precision' },
       { label: 'System Uptime', value: '99.98%' }
     ],
-    impact: 'Prevented three major cascade grid failures by automatically isolating thermal overloads across primary capital sub-stations, re-routing power through secondary pathways within 400 milliseconds.',
-    technologies: ['Rust RTOS Edge Microcontrollers', 'Bayesian Outage Predictors', 'Cellular IoT (NB-IoT)', 'Secure Enterprise Dashboard'],
-    results: 'Abuja Metropolitan Grid recorded its most stable electrical flow in 20 years, saving local industries an estimated 14% in backup generator diesel costs.',
+    impact: 'Prevented three major power grid failures by automatically finding hot spots in main stations and rerouting power through backup lines in under a second.',
+    technologies: ['Smart Sensors', 'AI Outage Predictors', 'Cellular Internet of Things', 'Secure Command Screen'],
+    results: 'Abuja Metropolitan Grid recorded its most stable electrical flow in 20 years, saving local businesses 14% in backup generator fuel costs.',
     imageUrl: 'https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&q=80&w=600', // Power lines backdrop placeholder
   }
 ];
@@ -104,7 +104,7 @@ export default function ProjectsTimeline() {
               <Calendar className="w-3.5 h-3.5" /> PROVEN OUTCOMES
             </span>
             <h2 className="text-3xl md:text-5xl font-display font-medium tracking-tight text-cosmic-white">
-              Sovereign Engagements
+              Our Core Engagements
             </h2>
           </div>
           <p className="text-cosmic-white/50 max-w-md font-sans text-sm md:text-base">

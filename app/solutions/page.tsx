@@ -23,10 +23,10 @@ import {
 
 export default function SolutionsPage() {
   const specs = [
-    { title: 'Edge Telemetry Latency', value: '< 14ms', desc: 'Real-time sensor network polling over sovereign encrypted channels.' },
+    { title: 'Sensor Latency', value: '< 14ms', desc: 'Real-time sensor updates over highly secure, encrypted channels.' },
     { title: 'Model Accuracy Score', value: '99.4%', desc: 'Validated neural net predictions across municipal hazard conditions.' },
-    { title: 'Data Sovereignty Guarantee', value: '100% On-Prem / Air-Gapped', desc: 'Zero data leakage outside national border infrastructure.' },
-    { title: 'Active Node Capacity', value: '100,000+ Concurrent', desc: 'High-throughput stream processing with zero frame drop.' },
+    { title: 'Data Security Guarantee', value: '100% On-Prem / Air-Gapped', desc: 'Complete data security with zero information shared outside your organization.' },
+    { title: 'Active Sensor Capacity', value: '100,000+ Concurrent', desc: 'Fast and reliable data processing even under heavy loads.' },
   ];
 
   return (
@@ -43,15 +43,15 @@ export default function SolutionsPage() {
           <div className="text-center max-w-4xl mx-auto space-y-6">
             <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-orange-energy text-xs font-mono tracking-widest uppercase shadow-sm">
               <Layers className="w-3.5 h-3.5" />
-              Autonomous Enterprise Architecture
+              Modern Systems Architecture
             </span>
 
             <h1 className="text-4xl md:text-6xl font-display font-medium tracking-tight leading-tight">
-              Sovereign <span className="text-orange-energy">Solutions</span> &amp; Operational Core
+              Our <span className="text-orange-energy">Solutions</span> &amp; Core Services
             </h1>
 
             <p className="text-cosmic-white/70 text-base md:text-lg max-w-2xl mx-auto font-sans leading-relaxed">
-              Precision-engineered software suites built for governments, smart municipalities, and critical utility networks requiring zero downtime and complete data control.
+              High-quality software suites built for governments, smart cities, and utility networks that need high reliability and complete data control.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
@@ -59,7 +59,7 @@ export default function SolutionsPage() {
                 href="/contact" 
                 className="px-6 py-3 rounded-full bg-orange-energy text-white dark:text-space-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-orange-energy/90 transition-all shadow-lg flex items-center gap-2"
               >
-                Deploy Sovereign Node <ArrowRight className="w-4 h-4" />
+                Get Started <ArrowRight className="w-4 h-4" />
               </a>
               <a 
                 href="/contact" 
@@ -100,7 +100,7 @@ export default function SolutionsPage() {
                 Real Systems. Real Impact.
               </h2>
               <p className="text-cosmic-white/70 max-w-2xl mx-auto font-sans text-sm">
-                From AI-powered hospitals to sovereign legal platforms, M87 engineers full-stack solutions across every critical sector.
+                From AI-powered hospitals to secure legal tools, M87 builds helpful systems across multiple fields.
               </p>
             </div>
 
@@ -108,8 +108,8 @@ export default function SolutionsPage() {
               {[
                 {
                   title: 'Argus™ Surveillance Suite',
-                  tag: 'Security · Computer Vision',
-                  desc: 'AI-driven multi-camera surveillance with real-time anomaly detection, facial recognition, and automated alert dispatch for sovereign border and campus security.',
+                  tag: 'Security · Smart Cameras',
+                  desc: 'AI-powered video security with real-time incident detection, face matching, and automatic alerts for border and campus safety.',
                   stack: ['Python', 'OpenCV', 'Next.js', 'WebSockets'],
                   color: 'from-orange-energy/20 to-orange-energy/5',
                   border: 'border-orange-energy/20 hover:border-orange-energy/50',
@@ -119,7 +119,7 @@ export default function SolutionsPage() {
                 {
                   title: 'LawTrn™ Legal Intelligence',
                   tag: 'LegalTech · AI',
-                  desc: 'Sovereign legal-tech platform for law firms and justice ministries — AI case summarization, document drafting, precedent retrieval, and compliance automation.',
+                  desc: 'Secure software for law firms and legal teams — AI case summaries, document drafting, legal searches, and compliance help.',
                   stack: ['TypeScript', 'Next.js', 'LLM APIs', 'Firebase'],
                   color: 'from-electric-blue/20 to-electric-blue/5',
                   border: 'border-electric-blue/20 hover:border-electric-blue/50',
@@ -129,7 +129,7 @@ export default function SolutionsPage() {
                 {
                   title: 'HospiSmart™ AI Hospital',
                   tag: 'HealthTech · AI Diagnostics',
-                  desc: 'Smart hospital management system with AI-assisted triage, real-time patient monitoring, predictive diagnostics, and automated pharmacy dispensary routing.',
+                  desc: 'Smart hospital management with AI-guided patient check-ins, real-time monitoring, health predictions, and smart pharmacy routing.',
                   stack: ['Python', 'FastAPI', 'TensorFlow', 'PostgreSQL'],
                   color: 'from-green-500/20 to-green-500/5',
                   border: 'border-green-500/20 hover:border-green-500/50',
@@ -138,8 +138,8 @@ export default function SolutionsPage() {
                 },
                 {
                   title: 'FloodSense™ Urban Telemetry',
-                  tag: 'Smart City · IoT',
-                  desc: 'Real-time ultrasonic flood prediction network combining IoT sensor grids, satellite telemetry, and AI to issue surge warnings 45 minutes ahead of impact.',
+                  tag: 'Smart City · Smart Sensors',
+                  desc: 'Real-time flood prediction using water sensors, satellite data, and AI to give early flood warnings 45 minutes before impact.',
                   stack: ['IoT C++', 'Python', 'Next.js', 'Firebase'],
                   color: 'from-cyan-500/20 to-cyan-500/5',
                   border: 'border-cyan-500/20 hover:border-cyan-500/50',
@@ -149,7 +149,7 @@ export default function SolutionsPage() {
                 {
                   title: 'Glide™ Mobility Platform',
                   tag: 'Transport · Real-Time',
-                  desc: 'Enterprise-grade ride-booking and fleet dispatch system with live GPS tracking, dynamic pricing engine, and driver intelligence scoring for urban mobility operators.',
+                  desc: 'Ride-booking and vehicle dispatch system with live GPS tracking, flexible pricing, and driver rating tools.',
                   stack: ['React Native', 'Node.js', 'Socket.IO', 'MongoDB'],
                   color: 'from-purple-500/20 to-purple-500/5',
                   border: 'border-purple-500/20 hover:border-purple-500/50',
@@ -159,7 +159,7 @@ export default function SolutionsPage() {
                 {
                   title: 'Code-X™ Software Academy',
                   tag: 'EdTech · AI Curriculum',
-                  desc: 'Sovereign software training platform with AI-personalized learning paths, live mentor sessions, robotics kits, and certifications for enterprise and school cohorts.',
+                  desc: 'Advanced training platform with AI-guided lessons, live mentor help, robotics kits, and certificates for schools and businesses.',
                   stack: ['TypeScript', 'Next.js', 'Firestore', 'WebRTC'],
                   color: 'from-amber-500/20 to-amber-500/5',
                   border: 'border-amber-500/20 hover:border-amber-500/50',
@@ -199,21 +199,21 @@ export default function SolutionsPage() {
             <div className="space-y-4 max-w-xl">
               <div className="flex items-center gap-2 text-xs font-mono text-orange-energy font-bold uppercase">
                 <Lock className="w-4 h-4" />
-                Air-Gapped Private Cloud Assurance
+                Secure Private Cloud Systems
               </div>
               <h3 className="text-2xl md:text-3xl font-display font-bold">
-                Need a Custom Military or Sovereign Grade Deployment?
+                Need a Custom High-Security Setup?
               </h3>
               <p className="text-xs md:text-sm text-cosmic-white/70 font-sans leading-relaxed">
-                Our engineering taskforce deploys custom on-premise hardware clusters, private telemetry radio towers, and offline neural inference units tailored to national security regulations.
+                Our engineering team builds custom physical servers, private radio towers, and secure offline AI tools tailored to your safety rules.
               </p>
             </div>
             
             <a 
-              href="/contact" 
+              href="/solutions" 
               className="px-8 py-4 rounded-full bg-orange-energy text-white dark:text-space-black font-mono text-xs uppercase font-bold tracking-widest hover:bg-orange-energy/90 transition-all shrink-0 shadow-lg"
             >
-              Request Classified Briefing
+              Request a Secure Consultation
             </a>
           </div>
 

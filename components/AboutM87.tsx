@@ -14,25 +14,25 @@ export default function AboutM87() {
     {
       value: '140+',
       label: 'AI Models Deployed',
-      detail: 'Sovereign deep learning & computer vision models running on secure, enterprise-grade edge servers.',
+      detail: 'Secure AI and smart camera models running on highly reliable local servers.',
       icon: Cpu,
     },
     {
       value: '42,000+',
       label: 'IoT Devices Managed',
-      detail: 'Ultrasonic drainage trackers, smart flow gates, microclimate trackers, & LoraWAN telemetry.',
+      detail: 'Ultrasonic water level trackers, smart water gates, weather trackers, and wireless sensors.',
       icon: Database,
     },
     {
       value: '$4.8B+',
       label: 'Infrastructure Monitored',
-      detail: 'Critical national resources, smart transit channels, highways, and heavy municipal assets.',
+      detail: 'Public infrastructure, smart transit routes, highways, and city-managed assets.',
       icon: Layers,
     },
     {
       value: '99.4%',
       label: 'Prediction Accuracy',
-      detail: 'Advanced Bayesian neural models trained specifically on localized geospatial terrain profiles.',
+      detail: 'Advanced AI models trained on local maps and terrain.',
       icon: TrendingUp,
     },
   ];
@@ -48,14 +48,14 @@ export default function AboutM87() {
         {/* Massive Typography Manifesto */}
         <div className="max-w-4xl mb-20 text-left space-y-8">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-energy/10 border border-orange-energy/20 text-orange-energy text-xs font-mono tracking-wider uppercase">
-            <ShieldCheck className="w-3.5 h-3.5" /> Corporate Manifesto
+            <ShieldCheck className="w-3.5 h-3.5" /> Our Goal
           </div>
           <h2 className="text-4xl md:text-6xl font-display font-medium tracking-tight text-cosmic-white leading-[1.1] md:leading-[1.15]">
             We engineer <span className="text-orange-energy font-bold">intelligent systems</span> that transform governments, cities, industries, and infrastructure.
           </h2>
           <div className="h-[2px] w-32 bg-orange-energy" />
           <p className="text-cosmic-white/60 text-lg md:text-xl font-sans max-w-3xl leading-relaxed">
-            M87 Intelligence does not build standard consumer tools. We architect high-integrity computational platforms that solve acute physical challenges—from predictive urban flooding and harbor supply logistics to satellite geospatial terrain modeling.
+            M87 Intelligence builds robust computing platforms that solve real-world physical challenges—including early flood warnings, port logistics management, and satellite map analysis.
           </p>
         </div>
 

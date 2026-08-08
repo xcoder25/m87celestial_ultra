@@ -28,20 +28,20 @@ const TECHS: TechNode[] = [
   // Ring 1 (Inner - AI Foundations)
   { name: 'AI Core', icon: Cpu, ring: 1, angleOffset: 0, speedMultiplier: 1.0 },
   { name: 'Machine Learning', icon: Database, ring: 1, angleOffset: Math.PI * 0.66, speedMultiplier: 1.0 },
-  { name: 'Edge AI Inference', icon: Network, ring: 1, angleOffset: Math.PI * 1.33, speedMultiplier: 1.0 },
+  { name: 'Local Smart AI', icon: Network, ring: 1, angleOffset: Math.PI * 1.33, speedMultiplier: 1.0 },
   
   // Ring 2 (Middle - Unified Telemetry & Comms)
-  { name: 'IoT Systems', icon: Radio, ring: 2, angleOffset: 0, speedMultiplier: 0.65 },
-  { name: 'LoRaWAN', icon: Network, ring: 2, angleOffset: Math.PI * 0.5, speedMultiplier: 0.65 },
-  { name: '5G Infrastructure', icon: GitBranch, ring: 2, angleOffset: Math.PI, speedMultiplier: 0.65 },
-  { name: 'Sovereign Cloud', icon: Layers, ring: 2, angleOffset: Math.PI * 1.5, speedMultiplier: 0.65 },
+  { name: 'Smart Devices', icon: Radio, ring: 2, angleOffset: 0, speedMultiplier: 0.65 },
+  { name: 'Wireless Sensors', icon: Network, ring: 2, angleOffset: Math.PI * 0.5, speedMultiplier: 0.65 },
+  { name: '5G Networks', icon: GitBranch, ring: 2, angleOffset: Math.PI, speedMultiplier: 0.65 },
+  { name: 'Secure Cloud', icon: Layers, ring: 2, angleOffset: Math.PI * 1.5, speedMultiplier: 0.65 },
 
   // Ring 3 (Outer - Spatial Visualization & Security)
-  { name: 'Computer Vision', icon: Eye, ring: 3, angleOffset: 0, speedMultiplier: 0.4 },
-  { name: 'Satellite Telemetry', icon: Satellite, ring: 3, angleOffset: Math.PI * 0.4, speedMultiplier: 0.4 },
-  { name: 'GIS Platform', icon: Compass, ring: 3, angleOffset: Math.PI * 0.8, speedMultiplier: 0.4 },
-  { name: 'Digital Twins', icon: Layers, ring: 3, angleOffset: Math.PI * 1.2, speedMultiplier: 0.4 },
-  { name: 'Blockchain Trust', icon: Binary, ring: 3, angleOffset: Math.PI * 1.6, speedMultiplier: 0.4 },
+  { name: 'Smart Cameras', icon: Eye, ring: 3, angleOffset: 0, speedMultiplier: 0.4 },
+  { name: 'Satellite Feeds', icon: Satellite, ring: 3, angleOffset: Math.PI * 0.4, speedMultiplier: 0.4 },
+  { name: 'Map Systems', icon: Compass, ring: 3, angleOffset: Math.PI * 0.8, speedMultiplier: 0.4 },
+  { name: '3D Virtual Models', icon: Layers, ring: 3, angleOffset: Math.PI * 1.2, speedMultiplier: 0.4 },
+  { name: 'Secure Ledger', icon: Binary, ring: 3, angleOffset: Math.PI * 1.6, speedMultiplier: 0.4 },
 ];
 
 export default function TechnologiesOrbit() {
@@ -83,7 +83,7 @@ export default function TechnologiesOrbit() {
           </h2>
           <div className="h-[2px] w-24 bg-orange-energy" />
           <p className="text-cosmic-white/70 text-sm md:text-base leading-relaxed font-sans">
-            M87 Intelligence structures its products around twelve foundational technologies. These systems integrate seamlessly, transmitting data from hyper-local ultrasonic nodes through 5G slices, up to satellite Synthetic Aperture Radar (SAR) constellations, all compiled securely within our private edge cloud digital twin replicas.
+            M87 Intelligence structures its products around twelve key technologies. These systems connect easily, sending data from local smart sensors through fast 5G networks, up to orbital satellites, all brought together securely inside our digital 3D models.
           </p>
           
           <div className="pt-4 grid grid-cols-2 gap-4 font-mono text-xs text-cosmic-white/60">
