@@ -38,7 +38,7 @@ export default function AboutM87() {
   ];
 
   return (
-    <section id="about" className="py-24 relative overflow-hidden bg-space-black border-t border-white/5">
+    <section id="about" className="py-24 relative overflow-hidden bg-slate-50 dark:bg-space-black border-t border-slate-200/80 dark:border-white/5 transition-colors">
       
       {/* Cinematic subtle light glow */}
       <div className="absolute top-1/2 right-1/4 w-[500px] h-[500px] bg-orange-energy/5 rounded-full blur-[140px] pointer-events-none" />
@@ -66,28 +66,28 @@ export default function AboutM87() {
             return (
               <div 
                 key={idx}
-                className="group p-6 rounded-2xl glass-premium border border-white/5 flex flex-col justify-between transition-all duration-300 hover:border-orange-energy/30 hover:bg-[#111111]/80 hover:shadow-[0_10px_30px_rgba(255,122,26,0.1)] hover:-translate-y-1 relative"
+                className="group p-6 rounded-2xl bg-white/80 dark:bg-space-black/60 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 flex flex-col justify-between transition-all duration-300 hover:border-orange-energy/40 shadow-[0_10px_30px_-10px_rgba(79,70,229,0.08)] dark:shadow-none hover:shadow-[0_15px_35px_-10px_rgba(79,70,229,0.18)] hover:-translate-y-1 relative"
               >
                 {/* Tech Corner indicator */}
-                <div className="absolute top-3 right-3 text-white/10 group-hover:text-orange-energy/30 font-mono text-[10px] select-none">
+                <div className="absolute top-3 right-3 text-slate-400 dark:text-white/10 group-hover:text-orange-energy font-mono text-[10px] select-none">
                   [NODE-0{idx + 1}]
                 </div>
 
                 <div className="space-y-4">
-                  <div className="p-3 bg-white/5 rounded-xl border border-white/5 inline-block text-orange-energy group-hover:bg-orange-energy/10 group-hover:border-orange-energy/20 transition-all">
+                  <div className="p-3 bg-slate-100 dark:bg-white/5 rounded-xl border border-slate-200 dark:border-white/5 inline-block text-orange-energy group-hover:bg-orange-energy/10 group-hover:border-orange-energy/20 transition-all">
                     <Icon className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-3xl md:text-4xl font-display font-bold text-cosmic-white tracking-tight mb-1 group-hover:text-orange-energy transition-colors">
                       {stat.value}
                     </div>
-                    <div className="text-sm font-mono text-cosmic-white/80 font-semibold tracking-wider uppercase mb-2">
+                    <div className="text-sm font-mono text-cosmic-white/90 font-semibold tracking-wider uppercase mb-2">
                       {stat.label}
                     </div>
                   </div>
                 </div>
 
-                <p className="text-xs text-cosmic-white/50 leading-relaxed font-sans pt-4 border-t border-white/5">
+                <p className="text-xs text-cosmic-white/70 leading-relaxed font-sans pt-4 border-t border-slate-200/80 dark:border-white/5">
                   {stat.detail}
                 </p>
               </div>

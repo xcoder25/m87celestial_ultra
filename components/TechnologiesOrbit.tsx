@@ -65,7 +65,7 @@ export default function TechnologiesOrbit() {
   }, []);
 
   return (
-    <section id="technologies" className="py-28 relative overflow-hidden bg-space-black border-t border-white/5">
+    <section id="technologies" className="py-28 relative overflow-hidden bg-space-black border-t border-slate-200/80 dark:border-white/5 transition-colors">
       
       {/* Background gradients */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-orange-energy/5 rounded-full blur-[150px] pointer-events-none" />
@@ -82,16 +82,16 @@ export default function TechnologiesOrbit() {
             <span className="text-orange-energy font-bold">Ecosystem of Innovation</span>
           </h2>
           <div className="h-[2px] w-24 bg-orange-energy" />
-          <p className="text-cosmic-white/60 text-sm md:text-base leading-relaxed font-sans">
+          <p className="text-cosmic-white/70 text-sm md:text-base leading-relaxed font-sans">
             M87 Intelligence structures its products around twelve foundational technologies. These systems integrate seamlessly, transmitting data from hyper-local ultrasonic nodes through 5G slices, up to satellite Synthetic Aperture Radar (SAR) constellations, all compiled securely within our private edge cloud digital twin replicas.
           </p>
           
-          <div className="pt-4 grid grid-cols-2 gap-4 font-mono text-xs text-cosmic-white/40">
-            <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
+          <div className="pt-4 grid grid-cols-2 gap-4 font-mono text-xs text-cosmic-white/60">
+            <div className="p-3.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1 shadow-sm">
               <div className="text-orange-energy font-bold uppercase">SECURE LINK</div>
               <div>End-to-End Encryption</div>
             </div>
-            <div className="p-3.5 rounded-xl bg-white/[0.02] border border-white/5 space-y-1">
+            <div className="p-3.5 rounded-xl bg-slate-100/80 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 space-y-1 shadow-sm">
               <div className="text-electric-blue font-bold uppercase">ZERO TRUST</div>
               <div>Decentralized Validation</div>
             </div>
@@ -102,8 +102,8 @@ export default function TechnologiesOrbit() {
         <div className="lg:w-7/12 flex items-center justify-center relative w-full h-[380px] md:h-[460px] select-none">
           
           {/* 1. Event Horizon Center core (Simulated Black Hole Core) */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-black border-2 border-orange-energy/30 flex flex-col items-center justify-center shadow-[0_0_80px_rgba(255,122,26,0.25),inset_0_0_15px_#FF7A1A] z-20">
-            <div className="w-12 h-12 rounded-full bg-[#050505] shadow-[0_0_20px_rgba(255,122,26,0.3)] flex items-center justify-center">
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-28 h-28 rounded-full bg-slate-100 dark:bg-slate-900 border-2 border-orange-energy/30 flex flex-col items-center justify-center shadow-[0_0_80px_rgba(255,122,26,0.25),inset_0_0_15px_#FF7A1A] z-20">
+            <div className="w-12 h-12 rounded-full bg-slate-200 dark:bg-[#050505] shadow-[0_0_20px_rgba(255,122,26,0.3)] flex items-center justify-center">
               <span className="text-[10px] font-mono tracking-widest text-orange-energy uppercase font-bold animate-pulse">M87</span>
             </div>
             {/* Spinning mini accretion ring */}
@@ -112,11 +112,11 @@ export default function TechnologiesOrbit() {
 
           {/* 2. Concentric Orbit Lines */}
           {/* Ring 1 (Inner - R: 95px) */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[190px] h-[190px] rounded-full border border-white/[0.03] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[190px] h-[190px] rounded-full border border-slate-300/60 dark:border-white/[0.03] pointer-events-none" />
           {/* Ring 2 (Middle - R: 165px) */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[330px] h-[330px] rounded-full border border-white/[0.03] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[330px] h-[330px] rounded-full border border-slate-300/60 dark:border-white/[0.03] pointer-events-none" />
           {/* Ring 3 (Outer - R: 235px) */}
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[470px] h-[470px] rounded-full border border-white/[0.02] pointer-events-none" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[470px] h-[470px] rounded-full border border-slate-300/60 dark:border-white/[0.02] pointer-events-none" />
 
           {/* 3. Orbiting Nodes (Projected using trigonometry coordinates) */}
           {mounted && TECHS.map((tech) => {
@@ -135,17 +135,17 @@ export default function TechnologiesOrbit() {
             return (
               <div
                 key={tech.name}
-                className="absolute p-2 md:p-3 rounded-full bg-[#111111]/95 border border-white/5 flex items-center gap-2 hover:border-orange-energy/45 hover:bg-orange-energy/10 hover:shadow-[0_0_15px_rgba(255,122,26,0.25)] hover:scale-105 transition-all duration-300 cursor-pointer z-30"
+                className="absolute p-2 md:p-3 rounded-full bg-white/90 dark:bg-[#111111]/95 backdrop-blur-md border border-slate-200 dark:border-white/5 flex items-center gap-2 hover:border-orange-energy/45 hover:bg-orange-energy/10 hover:shadow-[0_0_15px_rgba(255,122,26,0.25)] hover:scale-105 transition-all duration-300 cursor-pointer z-30 shadow-sm"
                 style={{
                   transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
                   // Dynamic size based on ring depth
                   fontSize: tech.ring === 1 ? '10px' : '11px',
                 }}
               >
-                <div className="p-1 rounded bg-white/5 text-orange-energy">
+                <div className="p-1 rounded bg-slate-100 dark:bg-white/5 text-orange-energy">
                   <Icon className="w-3.5 h-3.5" />
                 </div>
-                <span className="text-[10px] font-mono tracking-wider uppercase font-bold text-cosmic-white/80 pr-1 select-none whitespace-nowrap hidden sm:inline">
+                <span className="text-[10px] font-mono tracking-wider uppercase font-bold text-cosmic-white pr-1 select-none whitespace-nowrap hidden sm:inline">
                   {tech.name}
                 </span>
               </div>

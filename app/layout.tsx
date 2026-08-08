@@ -1,5 +1,6 @@
 import type {Metadata} from 'next';
 import { Space_Grotesk, Inter } from 'next/font/google';
+import { ThemeProvider } from '@/context/ThemeContext';
 import './globals.css'; // Global styles
 
 const spaceGrotesk = Space_Grotesk({
@@ -22,10 +23,31 @@ export const metadata: Metadata = {
 
 export default function RootLayout({children}: {children: React.ReactNode}) {
   return (
-    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`}>
-      <body className="bg-space-black text-cosmic-white font-sans antialiased selection:bg-orange-energy/30 selection:text-orange-energy" suppressHydrationWarning>
-        {children}
+    <html lang="en" className={`${spaceGrotesk.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var theme = localStorage.getItem('theme') || 'dark';
+                  if (theme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="bg-[#f8fafc] dark:bg-space-black text-cosmic-white font-sans antialiased selection:bg-orange-energy/30 selection:text-orange-energy" suppressHydrationWarning>
+        <ThemeProvider>
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   );
 }
+

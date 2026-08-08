@@ -1,11 +1,16 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, ShieldCheck } from 'lucide-react';
+import { Menu, X, ArrowRight, ShieldCheck, Sun, Moon } from 'lucide-react';
+import { usePathname, useRouter } from 'next/navigation';
+import { useTheme } from '@/context/ThemeContext';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { theme, toggleTheme } = useTheme();
+  const pathname = usePathname();
+  const router = useRouter();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -16,91 +21,131 @@ export default function Header() {
   }, []);
 
   const menuItems = [
-    { label: 'Home', href: '#home' },
-    { label: 'Solutions', href: '#solutions' },
-    { label: 'Industries', href: '#industries' },
-    { label: 'Projects', href: '#projects' },
-    { label: 'Innovation Lab', href: '#innovation-lab' },
-    { label: 'About', href: '#about' },
-    { label: 'Contact', href: '#contact' },
+    { label: 'Home', href: '/' },
+    { label: 'Solutions', href: '/solutions' },
+    { label: 'FloodSense™', href: '/floodsense' },
+    { label: 'Dashboard', href: '/dashboard' },
+    { label: 'Innovation Lab', href: '/innovation-lab' },
+    { label: 'Education', href: '/education' },
+    { label: 'About', href: '/about' },
+    { label: 'Contact', href: '/contact' },
   ];
 
   const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setMobileMenuOpen(false);
-    const targetElement = document.querySelector(href);
-    if (targetElement) {
-      targetElement.scrollIntoView({ behavior: 'smooth' });
+
+    if (href === '/') {
+      if (pathname === '/') {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        router.push('/');
+      }
+    } else {
+      router.push(href);
     }
   };
 
   return (
     <>
       <header 
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-4 px-6 ${
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 py-3.5 px-6 ${
           isScrolled 
-            ? 'bg-space-black/60 backdrop-blur-xl border-b border-white/5 py-3 shadow-[0_4px_30px_rgba(0,0,0,0.8)]' 
+            ? 'bg-white/80 dark:bg-space-black/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/5 py-3 shadow-[0_4px_25px_rgba(0,0,0,0.06)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.3)]' 
             : 'bg-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto flex items-center justify-between">
           
           {/* Logo Branding */}
-          <a href="#home" className="flex items-center gap-3 group">
-            <div className="relative w-8 h-8 flex items-center justify-center rounded-full bg-black border border-white/10 group-hover:border-orange-energy/50 transition-all duration-500 shadow-lg">
-              {/* Spinning Accretion Ring */}
-              <div className="absolute inset-0.5 rounded-full border border-orange-energy border-t-transparent border-b-transparent animate-[spin_4s_linear_infinite]" />
-              <div className="absolute inset-1 rounded-full border border-orange-energy/30 border-l-transparent border-r-transparent animate-[spin_10s_linear_infinite]" />
-              {/* Event Horizon Core */}
-              <div className="w-3.5 h-3.5 rounded-full bg-space-black shadow-[inset_0_0_4px_#FF7A1A]" />
+          <a 
+            href="/" 
+            onClick={(e) => handleNavClick(e, '/')} 
+            className="flex items-center gap-3 group"
+          >
+            <div className="relative w-9 h-9 rounded-full overflow-hidden border border-slate-200 dark:border-white/10 group-hover:border-orange-energy/50 transition-all duration-500 shadow-md shrink-0">
+              <img 
+                src="/m87light.jpg" 
+                alt="M87 Intelligence Dark Mode Logo" 
+                className="w-full h-full object-cover hidden dark:block group-hover:scale-110 transition-transform duration-500" 
+              />
+              <img 
+                src="/m87deep.jpg" 
+                alt="M87 Intelligence Light Mode Logo" 
+                className="w-full h-full object-cover block dark:hidden group-hover:scale-110 transition-transform duration-500" 
+              />
             </div>
             <div className="flex flex-col">
               <span className="text-cosmic-white font-display font-bold tracking-widest text-sm uppercase group-hover:text-orange-energy transition-colors">
                 M87
               </span>
-              <span className="text-[9px] font-mono tracking-[0.25em] text-cosmic-white/40 group-hover:text-cosmic-white/60 transition-colors uppercase">
+              <span className="text-[9px] font-mono tracking-[0.25em] text-cosmic-white/60 group-hover:text-cosmic-white/90 transition-colors uppercase">
                 Intelligence
               </span>
             </div>
           </a>
 
           {/* Desktop Nav Items */}
-          <nav className="hidden lg:flex items-center gap-8 bg-white/[0.02] border border-white/5 rounded-full py-1.5 px-6 backdrop-blur-md">
+          <nav className="hidden xl:flex items-center gap-6 bg-slate-900/5 dark:bg-white/[0.02] border border-slate-200/80 dark:border-white/10 rounded-full py-1.5 px-6 backdrop-blur-md shadow-sm">
             {menuItems.map((item) => (
               <a 
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="text-xs font-mono uppercase tracking-wider text-cosmic-white/60 hover:text-orange-energy transition-colors py-1"
+                className={`text-xs font-mono uppercase tracking-wider transition-colors py-1 ${
+                  pathname === item.href 
+                    ? 'text-orange-energy font-bold' 
+                    : 'text-cosmic-white/70 hover:text-orange-energy'
+                }`}
               >
                 {item.label}
               </a>
             ))}
           </nav>
 
-          {/* Call to Action Desktop */}
+          {/* Call to Action & Theme Toggle Desktop */}
           <div className="hidden lg:flex items-center gap-4">
+            {/* Theme Toggle Button */}
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle Theme"
+              title={theme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+              className="p-2 rounded-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-orange-energy/40 hover:bg-orange-energy/10 text-cosmic-white hover:text-orange-energy transition-all cursor-pointer shadow-sm relative group"
+            >
+              <Sun className="w-4 h-4 hidden dark:block transition-transform duration-500 group-hover:rotate-45" />
+              <Moon className="w-4 h-4 block dark:hidden transition-transform duration-500 group-hover:-rotate-12" />
+            </button>
+
             <a 
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
+              href="/contact"
+              onClick={(e) => handleNavClick(e, '/contact')}
               className="text-xs font-mono uppercase tracking-wider text-cosmic-white/80 hover:text-orange-energy transition-colors"
             >
               Client Login
             </a>
             <a 
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className="px-4 py-2 rounded-full bg-orange-energy text-space-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-orange-energy/90 transition-all shadow-md shadow-orange-energy/10 flex items-center gap-1.5 cursor-pointer"
+              href="/contact"
+              onClick={(e) => handleNavClick(e, '/contact')}
+              className="px-4 py-2 rounded-full bg-orange-energy text-white dark:text-space-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-orange-energy/90 transition-all shadow-md shadow-orange-energy/10 flex items-center gap-1.5 cursor-pointer"
             >
               Request Presentation <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
 
-          {/* Mobile Hamburger menu */}
-          <div className="lg:hidden flex items-center gap-4">
+          {/* Mobile Hamburger menu & Theme toggle */}
+          <div className="xl:hidden flex items-center gap-3">
+            <button
+              onClick={toggleTheme}
+              aria-label="Toggle Theme"
+              className="p-2 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-cosmic-white hover:text-orange-energy transition-all"
+            >
+              <Sun className="w-4 h-4 hidden dark:block" />
+              <Moon className="w-4 h-4 block dark:hidden" />
+            </button>
+
             <button 
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-1.5 rounded-lg border border-white/10 text-cosmic-white/80 hover:text-orange-energy hover:border-orange-energy/40 transition-all"
+              className="p-1.5 rounded-lg border border-slate-200 dark:border-white/10 text-cosmic-white/80 hover:text-orange-energy hover:border-orange-energy/40 transition-all"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
@@ -111,9 +156,9 @@ export default function Header() {
 
       {/* Mobile Drawer Overlay */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-45 bg-space-black/95 backdrop-blur-2xl flex flex-col justify-between p-8 pt-24 lg:hidden">
-          <div className="flex flex-col gap-6">
-            <div className="text-[10px] font-mono tracking-widest text-orange-energy uppercase mb-2 border-b border-white/5 pb-2">
+        <div className="fixed inset-0 z-45 bg-white/95 dark:bg-space-black/95 backdrop-blur-2xl flex flex-col justify-between p-8 pt-24 xl:hidden">
+          <div className="flex flex-col gap-5">
+            <div className="text-[10px] font-mono tracking-widest text-orange-energy uppercase mb-2 border-b border-slate-200 dark:border-white/5 pb-2">
               Sovereign Intelligence Directory
             </div>
             {menuItems.map((item) => (
@@ -121,7 +166,9 @@ export default function Header() {
                 key={item.label}
                 href={item.href}
                 onClick={(e) => handleNavClick(e, item.href)}
-                className="text-xl font-display font-medium text-cosmic-white hover:text-orange-energy transition-all py-1"
+                className={`text-lg font-display font-medium transition-all py-1 ${
+                  pathname === item.href ? 'text-orange-energy font-bold' : 'text-cosmic-white hover:text-orange-energy'
+                }`}
               >
                 {item.label}
               </a>
@@ -129,14 +176,14 @@ export default function Header() {
           </div>
 
           <div className="space-y-4">
-            <div className="flex items-center gap-2 text-xs font-mono text-cosmic-white/40">
+            <div className="flex items-center gap-2 text-xs font-mono text-cosmic-white/60">
               <ShieldCheck className="w-4 h-4 text-orange-energy" />
               Sovereign Node Security Active
             </div>
             <a 
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className="w-full text-center block px-6 py-3.5 rounded-xl bg-orange-energy text-space-black text-sm font-mono font-bold tracking-wider uppercase hover:bg-orange-energy/90 transition-all shadow-lg"
+              href="/contact"
+              onClick={(e) => handleNavClick(e, '/contact')}
+              className="w-full text-center block px-6 py-3.5 rounded-xl bg-orange-energy text-white dark:text-space-black text-sm font-mono font-bold tracking-wider uppercase hover:bg-orange-energy/90 transition-all shadow-lg"
             >
               Request Presentation
             </a>

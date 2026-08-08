@@ -109,7 +109,7 @@ export default function IndustriesGlobe() {
   const [selectedHub, setSelectedHub] = useState<Hub>(HUBS[0]);
 
   return (
-    <section id="industries" className="py-24 relative overflow-hidden bg-space-black border-t border-white/5">
+    <section id="industries" className="py-24 relative overflow-hidden bg-slate-50 dark:bg-space-black border-t border-slate-200/80 dark:border-white/5 transition-colors">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-electric-blue/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -131,7 +131,7 @@ export default function IndustriesGlobe() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           
           {/* World Vector Dot Map (7 cols) */}
-          <div className="lg:col-span-7 p-4 bg-[#111111]/40 border border-white/5 rounded-2xl relative overflow-hidden flex justify-center items-center h-[340px] md:h-[420px] shadow-2xl">
+          <div className="lg:col-span-7 p-4 bg-white dark:bg-[#111111]/40 border border-slate-200 dark:border-white/5 rounded-2xl relative overflow-hidden flex justify-center items-center h-[340px] md:h-[420px] shadow-2xl">
             
             {/* Holographic scanner effect */}
             <div className="absolute inset-0 bg-gradient-to-b from-transparent via-white/[0.01] to-transparent animate-[pulse_4s_infinite] pointer-events-none" />
@@ -221,7 +221,7 @@ export default function IndustriesGlobe() {
           </div>
 
           {/* Hub Profile Panel (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col justify-between p-6 md:p-8 rounded-2xl glass-premium border border-white/5 h-full min-h-[380px] relative overflow-hidden">
+          <div className="lg:col-span-5 flex flex-col justify-between p-6 md:p-8 rounded-2xl glass-premium border border-slate-200/80 dark:border-white/5 h-full min-h-[380px] relative overflow-hidden">
             
             {/* Holographic Tech Borders */}
             <div className="absolute top-0 right-0 w-24 h-24 bg-[#FF7A1A]/5 rounded-full blur-2xl" />
@@ -244,8 +244,8 @@ export default function IndustriesGlobe() {
               </div>
 
               {/* Industries lists */}
-              <div className="space-y-4 pt-2 border-t border-white/5">
-                <h4 className="text-[10px] font-mono text-cosmic-white/30 tracking-widest uppercase">
+              <div className="space-y-4 pt-2 border-t border-slate-200/80 dark:border-white/5">
+                <h4 className="text-[10px] font-mono text-slate-400 dark:text-cosmic-white/30 tracking-widest uppercase">
                   LOCALIZED APPLICATIONS
                 </h4>
                 <div className="grid grid-cols-1 gap-4">
@@ -253,7 +253,7 @@ export default function IndustriesGlobe() {
                     const Icon = ind.icon;
                     return (
                       <div key={idx} className="flex gap-3.5 items-start">
-                        <div className="p-2 rounded bg-white/5 text-orange-energy border border-white/5 mt-0.5">
+                        <div className="p-2 rounded bg-slate-100 dark:bg-white/5 text-orange-energy border border-slate-200 dark:border-white/5 mt-0.5">
                           <Icon className="w-4 h-4" />
                         </div>
                         <div className="space-y-0.5">
@@ -269,7 +269,7 @@ export default function IndustriesGlobe() {
             </div>
 
             {/* CTA action */}
-            <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between">
+            <div className="mt-8 pt-4 border-t border-slate-200/80 dark:border-white/5 flex items-center justify-between">
               <span className="text-[10px] font-mono text-cosmic-white/30">M87 CORE TELEMETRY SECURED</span>
               <button 
                 onClick={() => alert(`Connecting directly to the sovereign cloud node at ${selectedHub.location}...`)}

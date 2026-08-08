@@ -90,7 +90,7 @@ export default function ProjectsTimeline() {
   };
 
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-[#111111]/10 border-t border-white/5">
+    <section id="projects" className="py-24 relative overflow-hidden bg-white dark:bg-[#0a0a14] border-t border-slate-200/80 dark:border-white/5 transition-colors">
       
       {/* Light highlights */}
       <div className="absolute bottom-1/4 left-10 w-[400px] h-[400px] bg-orange-energy/5 rounded-full blur-[120px] pointer-events-none" />
@@ -121,8 +121,8 @@ export default function ProjectsTimeline() {
                 key={proj.year}
                 className={`rounded-2xl border transition-all duration-500 overflow-hidden ${
                   isExpanded 
-                    ? 'bg-[#111111]/80 border-orange-energy/40 shadow-[0_15px_40px_rgba(255,122,26,0.08)]' 
-                    : 'bg-[#111111]/30 border-white/5 hover:border-white/15'
+                    ? 'bg-white dark:bg-[#111111]/80 border-orange-energy/40 shadow-[0_15px_40px_rgba(255,122,26,0.10)] dark:shadow-[0_15px_40px_rgba(255,122,26,0.08)]' 
+                    : 'bg-slate-50 dark:bg-[#111111]/30 border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/15'
                 }`}
               >
                 {/* Header Row (Always Visible) */}
@@ -135,8 +135,8 @@ export default function ProjectsTimeline() {
                   <div className="flex items-start gap-4 md:gap-6">
                     <div className={`text-2xl md:text-3xl font-display font-bold tracking-tight px-3.5 py-1.5 rounded-xl border font-mono transition-all duration-500 ${
                       isExpanded 
-                        ? 'bg-orange-energy text-space-black border-orange-energy shadow-lg shadow-orange-energy/25' 
-                        : 'bg-white/5 text-cosmic-white border-white/10'
+                        ? 'bg-orange-energy text-white dark:text-space-black border-orange-energy shadow-lg shadow-orange-energy/25' 
+                        : 'bg-slate-100 dark:bg-white/5 text-slate-700 dark:text-cosmic-white border-slate-200 dark:border-white/10'
                     }`}>
                       {proj.year}
                     </div>
@@ -157,13 +157,13 @@ export default function ProjectsTimeline() {
                   <div className="flex items-center gap-4 self-end md:self-auto font-mono text-xs">
                     <div className="hidden md:flex gap-6 text-right">
                       {proj.stats.slice(0, 2).map((st, i) => (
-                        <div key={i} className="border-r border-white/10 pr-6 last:border-none">
-                          <div className="text-[10px] text-cosmic-white/40 uppercase tracking-widest">{st.label}</div>
+                        <div key={i} className="border-r border-slate-200 dark:border-white/10 pr-6 last:border-none">
+                          <div className="text-[10px] text-slate-400 dark:text-cosmic-white/40 uppercase tracking-widest">{st.label}</div>
                           <div className="text-sm font-bold text-cosmic-white">{st.value}</div>
                         </div>
                       ))}
                     </div>
-                    <div className="p-2 rounded-lg bg-white/5 border border-white/10 text-cosmic-white/80">
+                    <div className="p-2 rounded-lg bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-slate-600 dark:text-cosmic-white/80">
                       {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                     </div>
                   </div>
@@ -172,16 +172,16 @@ export default function ProjectsTimeline() {
 
                 {/* Expandable Details Area */}
                 {isExpanded && (
-                  <div className="border-t border-white/5 p-6 md:p-8 bg-black/40 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-[fadeIn_0.5s_ease-out]">
+                  <div className="border-t border-slate-200/80 dark:border-white/5 p-6 md:p-8 bg-slate-50/80 dark:bg-black/40 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center animate-[fadeIn_0.5s_ease-out]">
                     
                     {/* Left Column: Metrics & Story (8 cols) */}
                     <div className="lg:col-span-8 space-y-6">
                       
                       {/* Metric blocks mobile viewport support */}
-                      <div className="grid grid-cols-3 gap-4 border-b border-white/5 pb-6">
+                      <div className="grid grid-cols-3 gap-4 border-b border-slate-200 dark:border-white/5 pb-6">
                         {proj.stats.map((st, idx) => (
-                          <div key={idx} className="p-4 rounded-xl bg-white/[0.02] border border-white/5">
-                            <span className="text-[10px] font-mono tracking-widest text-cosmic-white/40 uppercase block mb-1">
+                          <div key={idx} className="p-4 rounded-xl bg-white dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 shadow-sm">
+                            <span className="text-[10px] font-mono tracking-widest text-slate-400 dark:text-cosmic-white/40 uppercase block mb-1">
                               {st.label}
                             </span>
                             <span className="text-sm md:text-lg font-bold text-orange-energy">
@@ -194,21 +194,21 @@ export default function ProjectsTimeline() {
                       {/* Detail text */}
                       <div className="space-y-4">
                         <div className="space-y-2">
-                          <h4 className="text-xs font-mono text-cosmic-white/40 tracking-wider uppercase">
+                          <h4 className="text-xs font-mono text-slate-400 dark:text-cosmic-white/40 tracking-wider uppercase">
                             Operational Impact
                           </h4>
-                          <p className="text-sm text-cosmic-white/80 leading-relaxed font-sans">
+                          <p className="text-sm text-slate-700 dark:text-cosmic-white/80 leading-relaxed font-sans">
                             {proj.impact}
                           </p>
                         </div>
 
                         <div className="space-y-2">
-                          <h4 className="text-xs font-mono text-cosmic-white/40 tracking-wider uppercase">
+                          <h4 className="text-xs font-mono text-slate-400 dark:text-cosmic-white/40 tracking-wider uppercase">
                             Primary Technologies Deployed
                           </h4>
                           <div className="flex flex-wrap gap-2 pt-1">
                             {proj.technologies.map((t, idx) => (
-                              <span key={idx} className="px-2.5 py-1 rounded bg-white/5 border border-white/5 text-[11px] font-mono text-cosmic-white/70">
+                              <span key={idx} className="px-2.5 py-1 rounded bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/5 text-[11px] font-mono text-slate-600 dark:text-cosmic-white/70">
                                 {t}
                               </span>
                             ))}
@@ -216,10 +216,10 @@ export default function ProjectsTimeline() {
                         </div>
 
                         <div className="space-y-2 pt-2">
-                          <h4 className="text-xs font-mono text-cosmic-white/40 tracking-wider uppercase flex items-center gap-1.5">
-                            <CheckCircle className="w-4 h-4 text-green-400" /> Hard Achievements
+                          <h4 className="text-xs font-mono text-slate-400 dark:text-cosmic-white/40 tracking-wider uppercase flex items-center gap-1.5">
+                            <CheckCircle className="w-4 h-4 text-green-500 dark:text-green-400" /> Hard Achievements
                           </h4>
-                          <p className="text-sm text-cosmic-white/80 leading-relaxed font-sans">
+                          <p className="text-sm text-slate-700 dark:text-cosmic-white/80 leading-relaxed font-sans">
                             {proj.results}
                           </p>
                         </div>
@@ -228,7 +228,7 @@ export default function ProjectsTimeline() {
                     </div>
 
                     {/* Right Column: Visual illustration mockup (4 cols) */}
-                    <div className="lg:col-span-4 relative h-[240px] rounded-xl overflow-hidden border border-white/10 shadow-2xl">
+                    <div className="lg:col-span-4 relative h-[240px] rounded-xl overflow-hidden border border-slate-200 dark:border-white/10 shadow-2xl">
                       {/* Using high contrast overlay instead of plain unoptimized image directly to give a tech mockup feel */}
                       <div className="absolute inset-0 bg-[#050505]/40 mix-blend-color" />
                       <div className="absolute inset-0 bg-gradient-to-t from-space-black via-transparent to-transparent z-10" />

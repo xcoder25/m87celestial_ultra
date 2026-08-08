@@ -4,19 +4,50 @@
   --font-sans: var(--font-inter), sans-serif;
   --font-display: var(--font-space), sans-serif;
   
-  --color-space-black: #050505;
-  --color-graphite: #111111;
-  --color-cosmic-white: #F7F7F7;
-  --color-orange-energy: #FF7A1A;
-  --color-electric-blue: #00B8FF;
+  --color-space-black: var(--bg-space-black);
+  --color-graphite: var(--card-bg);
+  --color-cosmic-white: var(--text-cosmic-white);
+  --color-orange-energy: var(--accent-primary);
+  --color-electric-blue: var(--accent-secondary);
+}
+
+:root {
+  /* Light Mode values - Crisp, Luxurious Slate & Vibrant Indigo/Amber */
+  --bg-space-black: #f8fafc;
+  --text-cosmic-white: #0f172a;
+  --accent-primary: #4f46e5; /* Rich Indigo */
+  --accent-secondary: #0284c7; /* Vibrant Sky Blue */
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-hover: rgba(79, 70, 229, 0.06);
+  --border-glow: rgba(226, 232, 240, 0.9);
+  --border-glow-hover: rgba(79, 70, 229, 0.35);
+  --shadow-glow: rgba(79, 70, 229, 0.12);
+  --dynamic-white: #0f172a;
+  --grid-color: rgba(79, 70, 229, 0.05);
+}
+
+.dark, :root.dark {
+  /* Dark Mode values - Deep Cosmic Black & Electric Purple/Cyan */
+  --bg-space-black: #020208; /* Deep Space Black */
+  --text-cosmic-white: #f8fafc;
+  --accent-primary: #a855f7; /* Cosmic Purple */
+  --accent-secondary: #00f0ff; /* Electric Cyan */
+  --card-bg: rgba(10, 10, 22, 0.65);
+  --card-hover: rgba(168, 85, 247, 0.08);
+  --border-glow: rgba(255, 255, 255, 0.1);
+  --border-glow-hover: rgba(168, 85, 247, 0.4);
+  --shadow-glow: rgba(168, 85, 247, 0.25);
+  --dynamic-white: #f8fafc;
+  --grid-color: rgba(168, 85, 247, 0.04);
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #050505;
-    color: #F7F7F7;
+    background-color: var(--bg-space-black);
+    color: var(--text-cosmic-white);
     overflow-x: hidden;
+    transition: background-color 0.6s cubic-bezier(0.16, 1, 0.3, 1), color 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
   
   /* Modern custom scrollbar */
@@ -25,14 +56,14 @@
     height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #050505;
+    background: var(--bg-space-black);
   }
   ::-webkit-scrollbar-thumb {
-    background: #1a1a1a;
+    background: var(--border-glow);
     border-radius: 3px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #FF7A1A;
+    background: var(--accent-primary);
   }
 }
 
@@ -65,6 +96,15 @@
   }
 }
 
+@keyframes grid-travel {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(40px);
+  }
+}
+
 @layer utilities {
   .animate-float {
     animation: float 6s ease-in-out infinite;
@@ -75,10 +115,11 @@
   }
   
   .glass-premium {
-    background: rgba(17, 17, 17, 0.6);
+    background: var(--card-bg);
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glow);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.08);
   }
 
   .glass-hover {
@@ -86,17 +127,32 @@
   }
   
   .glass-hover:hover {
-    background: rgba(255, 122, 26, 0.05);
-    border-color: rgba(255, 122, 26, 0.3);
-    box-shadow: 0 0 30px rgba(255, 122, 26, 0.15);
+    background: var(--card-hover);
+    border-color: var(--border-glow-hover);
+    box-shadow: 0 0 30px var(--shadow-glow);
     transform: translateY(-5px);
   }
 
   .glow-orange {
-    box-shadow: 0 0 50px rgba(255, 122, 26, 0.25);
+    box-shadow: 0 0 50px var(--shadow-glow);
   }
 
   .glow-blue {
-    box-shadow: 0 0 50px rgba(0, 184, 255, 0.2);
+    box-shadow: 0 0 50px rgba(0, 184, 255, 0.15);
+  }
+  
+  /* Cybertech grid backdrop pattern */
+  .tech-grid-bg {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, var(--grid-color) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-color) 1px, transparent 1px);
+    mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black, transparent 80%);
+  }
+
+  .tech-grid-scroll {
+    animation: grid-travel 20s linear infinite;
   }
 }
+

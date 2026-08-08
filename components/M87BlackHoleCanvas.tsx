@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
+import { useTheme } from '@/context/ThemeContext';
 
 interface Particle {
   x: number;
@@ -9,7 +10,8 @@ interface Particle {
   distance: number;
   speed: number;
   size: number;
-  color: string;
+  colorDark: string;
+  colorLight: string;
   opacity: number;
 }
 
@@ -18,6 +20,12 @@ export default function M87BlackHoleCanvas() {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isHovered, setIsHovered] = useState(false);
   const mouseRef = useRef({ x: 0, y: 0, tx: 0, ty: 0 });
+  const { theme } = useTheme();
+  const themeRef = useRef(theme);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -67,14 +75,23 @@ export default function M87BlackHoleCanvas() {
         const speed = (0.015 + Math.random() * 0.01) * Math.sqrt(minRadius / distance);
         const size = 0.8 + Math.random() * 1.5;
 
-        // Orange accretion disk gradient colors
-        // Core is bright white-orange, middle is vibrant orange, outer is deep space red-brown
+        // Color profiles based on radius ratio
         const ratio = (distance - minRadius) / (maxRadius - minRadius);
-        let color = '#FFBF69'; // Brilliant white-orange
+        
+        // Dark Mode: Purple / Cyan
+        let colorDark = '#e9d5ff'; // Inner bright lavender-white
         if (ratio > 0.15 && ratio <= 0.6) {
-          color = '#FF7A1A'; // Vibrant Orange
+          colorDark = '#a855f7'; // Cosmic purple
         } else if (ratio > 0.6) {
-          color = '#9E2A2B'; // Deep Reddish Brown
+          colorDark = '#00f0ff'; // Electric cyan outer edge
+        }
+
+        // Light Mode: Lavender / Cyber Blue
+        let colorLight = '#818cf8'; // Inner vibrant lavender
+        if (ratio > 0.15 && ratio <= 0.6) {
+          colorLight = '#6366f1'; // Indigo violet
+        } else if (ratio > 0.6) {
+          colorLight = '#0284c7'; // Cyan blue outer edge
         }
 
         particles.push({
@@ -84,8 +101,9 @@ export default function M87BlackHoleCanvas() {
           distance,
           speed,
           size,
-          color,
-          opacity: 0.3 + Math.random() * 0.7,
+          colorDark,
+          colorLight,
+          opacity: 0.35 + Math.random() * 0.65,
         });
       }
 
@@ -126,24 +144,23 @@ export default function M87BlackHoleCanvas() {
     let time = 0;
     const render = () => {
       time += 0.005;
+      const isDark = themeRef.current === 'dark';
       
       // Interpolate mouse coordinates for lazy inertia
       const mouse = mouseRef.current;
       mouse.x += (mouse.tx - mouse.x) * 0.06;
       mouse.y += (mouse.ty - mouse.y) * 0.06;
 
-      // Dark Space Fill with slight motion trails (captures gas flow and accretion blur!)
-      ctx.fillStyle = 'rgba(5, 5, 5, 0.12)';
+      // Fill with motion trail opacity based on theme
+      ctx.fillStyle = isDark ? 'rgba(2, 2, 8, 0.14)' : 'rgba(248, 250, 252, 0.14)';
       ctx.fillRect(0, 0, width, height);
 
       const centerX = width / 2;
       const centerY = height / 2;
       const coreRadius = Math.min(width, height) * 0.075;
 
-      // 1. Draw Static Deep Background Stars
+      // 1. Draw Static Deep Background Stars / Particles
       backgroundStars.forEach((star) => {
-        // Gravitational Lensing simulation on background stars:
-        // Stars are warped slightly when they pass close to the center
         let sx = star.x;
         let sy = star.y;
         
@@ -151,19 +168,19 @@ export default function M87BlackHoleCanvas() {
         const dy = sy - centerY;
         const dist = Math.sqrt(dx * dx + dy * dy);
         
-        // Warp calculation
         if (dist < coreRadius * 4 && dist > 10) {
           const force = (coreRadius * 1.8) / dist;
           sx += dx * force * 0.25;
           sy += dy * force * 0.25;
         }
 
-        ctx.fillStyle = `rgba(247, 247, 247, ${star.alpha})`;
+        ctx.fillStyle = isDark 
+          ? `rgba(248, 250, 252, ${star.alpha})`
+          : `rgba(99, 102, 241, ${star.alpha * 0.7})`;
         ctx.beginPath();
         ctx.arc(sx, sy, star.size, 0, Math.PI * 2);
         ctx.fill();
 
-        // Slow parallax drift
         star.y += star.speed;
         if (star.y > height) {
           star.y = 0;
@@ -171,12 +188,19 @@ export default function M87BlackHoleCanvas() {
         }
       });
 
-      // 2. Draw Relativistic Energy Jets (SpaceX / Tesla style cosmic vertical plasma rays)
+      // 2. Draw Relativistic Energy Jets
       const jetWidth = coreRadius * 0.85;
       const jetGlow = ctx.createLinearGradient(centerX - jetWidth, centerY, centerX + jetWidth, centerY);
-      jetGlow.addColorStop(0, 'rgba(0, 184, 255, 0)');
-      jetGlow.addColorStop(0.5, 'rgba(0, 184, 255, 0.06)');
-      jetGlow.addColorStop(1, 'rgba(0, 184, 255, 0)');
+      
+      if (isDark) {
+        jetGlow.addColorStop(0, 'rgba(0, 240, 255, 0)');
+        jetGlow.addColorStop(0.5, 'rgba(0, 240, 255, 0.08)');
+        jetGlow.addColorStop(1, 'rgba(0, 240, 255, 0)');
+      } else {
+        jetGlow.addColorStop(0, 'rgba(99, 102, 241, 0)');
+        jetGlow.addColorStop(0.5, 'rgba(99, 102, 241, 0.06)');
+        jetGlow.addColorStop(1, 'rgba(99, 102, 241, 0)');
+      }
 
       ctx.fillStyle = jetGlow;
       // Top Jet
@@ -192,25 +216,21 @@ export default function M87BlackHoleCanvas() {
       ctx.lineTo(centerX + jetWidth, centerY);
       ctx.fill();
 
-      // 3. Draw Accretion Disk Dust & Gases (Glowing Particles)
-      // We project the particles onto an elliptical disk (inclined coordinate space)
-      const inclination = 0.28; // Tilted angle of the black hole ring
+      // 3. Draw Accretion Disk Dust & Gases
+      const inclination = 0.28;
 
       particles.forEach((p) => {
         p.angle += p.speed;
 
-        // Dynamic coordinate calculations
         let rx = Math.cos(p.angle) * p.distance;
         let ry = Math.sin(p.angle) * p.distance * inclination;
 
-        // Orbit rotation around center (slight tilt)
         const cosTilt = Math.cos(0.25);
         const sinTilt = Math.sin(0.25);
         
         let tx = rx * cosTilt - ry * sinTilt;
         let ty = rx * sinTilt + ry * cosTilt;
 
-        // Apply Mouse Gravitational pull (warp coordinates slightly towards mouse)
         const mx = mouse.x - centerX;
         const my = mouse.y - centerY;
         const mouseDist = Math.sqrt(mx * mx + my * my);
@@ -224,60 +244,72 @@ export default function M87BlackHoleCanvas() {
         const px = centerX + tx;
         const py = centerY + ty;
 
-        // Particle Glow & Draw
-        ctx.fillStyle = p.color;
+        ctx.fillStyle = isDark ? p.colorDark : p.colorLight;
         ctx.globalAlpha = p.opacity;
         ctx.beginPath();
-        // Dynamic stretching based on speed to simulate motion blur
         ctx.arc(px, py, p.size, 0, Math.PI * 2);
         ctx.fill();
       });
       ctx.globalAlpha = 1.0;
 
-      // 4. Draw Gravitational Lensing Halo (Orange Glowing Ring)
-      // Accretion light is pulled and bent around the event horizon
+      // 4. Draw Gravitational Lensing Halo
       const lensGradient = ctx.createRadialGradient(
         centerX, centerY, coreRadius * 0.8,
         centerX, centerY, coreRadius * 2.2
       );
-      lensGradient.addColorStop(0, 'rgba(255, 122, 26, 0)');
-      lensGradient.addColorStop(0.2, 'rgba(255, 122, 26, 0.95)');
-      lensGradient.addColorStop(0.5, 'rgba(255, 122, 26, 0.4)');
-      lensGradient.addColorStop(1, 'rgba(255, 122, 26, 0)');
+
+      if (isDark) {
+        lensGradient.addColorStop(0, 'rgba(168, 85, 247, 0)');
+        lensGradient.addColorStop(0.2, 'rgba(168, 85, 247, 0.9)');
+        lensGradient.addColorStop(0.5, 'rgba(0, 240, 255, 0.3)');
+        lensGradient.addColorStop(1, 'rgba(168, 85, 247, 0)');
+      } else {
+        lensGradient.addColorStop(0, 'rgba(99, 102, 241, 0)');
+        lensGradient.addColorStop(0.2, 'rgba(99, 102, 241, 0.7)');
+        lensGradient.addColorStop(0.5, 'rgba(2, 132, 199, 0.3)');
+        lensGradient.addColorStop(1, 'rgba(99, 102, 241, 0)');
+      }
 
       ctx.fillStyle = lensGradient;
       ctx.beginPath();
       ctx.arc(centerX, centerY, coreRadius * 2.2, 0, Math.PI * 2);
       ctx.fill();
 
-      // Additional bright white inner accretion edge
+      // Additional bright inner accretion edge
       const innerEdgeGlow = ctx.createRadialGradient(
         centerX, centerY, coreRadius * 0.95,
         centerX, centerY, coreRadius * 1.15
       );
-      innerEdgeGlow.addColorStop(0, 'rgba(5, 5, 5, 1)');
-      innerEdgeGlow.addColorStop(0.2, 'rgba(255, 255, 255, 0.9)');
-      innerEdgeGlow.addColorStop(0.5, 'rgba(255, 122, 26, 0.7)');
-      innerEdgeGlow.addColorStop(1, 'rgba(255, 122, 26, 0)');
+
+      if (isDark) {
+        innerEdgeGlow.addColorStop(0, 'rgba(2, 2, 8, 1)');
+        innerEdgeGlow.addColorStop(0.2, 'rgba(255, 255, 255, 0.95)');
+        innerEdgeGlow.addColorStop(0.5, 'rgba(168, 85, 247, 0.8)');
+        innerEdgeGlow.addColorStop(1, 'rgba(168, 85, 247, 0)');
+      } else {
+        innerEdgeGlow.addColorStop(0, 'rgba(248, 250, 252, 1)');
+        innerEdgeGlow.addColorStop(0.2, 'rgba(99, 102, 241, 0.95)');
+        innerEdgeGlow.addColorStop(0.5, 'rgba(2, 132, 199, 0.6)');
+        innerEdgeGlow.addColorStop(1, 'rgba(99, 102, 241, 0)');
+      }
 
       ctx.fillStyle = innerEdgeGlow;
       ctx.beginPath();
       ctx.arc(centerX, centerY, coreRadius * 1.25, 0, Math.PI * 2);
       ctx.fill();
 
-      // 5. Draw the Event Horizon (Solid Deep Black Singularity)
-      ctx.fillStyle = '#050505';
-      ctx.shadowColor = '#FF7A1A';
+      // 5. Draw the Event Horizon
+      ctx.fillStyle = isDark ? '#020208' : '#0f172a';
+      ctx.shadowColor = isDark ? '#a855f7' : '#6366f1';
       ctx.shadowBlur = 40;
       ctx.beginPath();
       ctx.arc(centerX, centerY, coreRadius, 0, Math.PI * 2);
       ctx.fill();
       
-      // Reset shadow for next drawings
       ctx.shadowBlur = 0;
 
-      // Draw subtle orbital rings representing space coordinates warping
-      ctx.strokeStyle = 'rgba(255, 122, 26, 0.03)';
+      // Draw subtle orbital rings
+      ctx.strokeStyle = isDark ? 'rgba(168, 85, 247, 0.05)' : 'rgba(99, 102, 241, 0.08)';
       ctx.lineWidth = 1;
       ctx.beginPath();
       ctx.ellipse(centerX, centerY, coreRadius * 2.8, coreRadius * 2.8 * inclination, 0.25, 0, Math.PI * 2);
@@ -304,8 +336,9 @@ export default function M87BlackHoleCanvas() {
     <div ref={containerRef} className="absolute inset-0 w-full h-full pointer-events-auto overflow-hidden">
       <canvas ref={canvasRef} className="block w-full h-full cursor-crosshair" />
       
-      {/* Background radial overlay to darken outer areas */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,#050505_80%)] pointer-events-none" />
+      {/* Background radial overlay to blend with section background */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_20%,var(--bg-space-black)_85%)] pointer-events-none transition-colors duration-700" />
     </div>
   );
 }
+

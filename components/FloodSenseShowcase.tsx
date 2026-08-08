@@ -72,7 +72,7 @@ export default function FloodSenseShowcase() {
   };
 
   return (
-    <section id="solutions" className="py-24 relative overflow-hidden bg-space-black">
+    <section id="solutions" className="py-24 relative overflow-hidden bg-white dark:bg-space-black border-t border-slate-200/80 dark:border-white/5 transition-colors">
       {/* Background gradients */}
       <div className="absolute top-1/4 left-1/4 w-[400px] h-[400px] bg-orange-energy/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-electric-blue/5 rounded-full blur-[120px] pointer-events-none" />
@@ -87,7 +87,7 @@ export default function FloodSenseShowcase() {
           <h2 className="text-4xl md:text-5xl font-display font-medium tracking-tight text-cosmic-white mb-4">
             FloodSense™ Showcase
           </h2>
-          <p className="text-cosmic-white/60 max-w-2xl mx-auto font-sans text-base md:text-lg">
+          <p className="text-cosmic-white/70 max-w-2xl mx-auto font-sans text-base md:text-lg">
             Africa&apos;s most advanced geospatial AI &amp; IoT flash flood forecasting platform, protecting megacities and critical infrastructure through predictive drainage automation.
           </p>
         </div>
@@ -96,10 +96,10 @@ export default function FloodSenseShowcase() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Column 1: Interactive Drainage Matrix (7 cols) */}
-          <div className="lg:col-span-7 flex flex-col justify-between p-6 md:p-8 rounded-2xl glass-premium border border-white/5 relative overflow-hidden">
+          <div className="lg:col-span-7 flex flex-col justify-between p-6 md:p-8 rounded-2xl bg-white/80 dark:bg-space-black/60 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 shadow-[0_10px_30px_-10px_rgba(79,70,229,0.08)] dark:shadow-none relative overflow-hidden">
             
             {/* Holographic Header */}
-            <div className="flex items-center justify-between border-b border-white/5 pb-4 mb-6">
+            <div className="flex items-center justify-between border-b border-slate-200/80 dark:border-white/5 pb-4 mb-6">
               <div className="flex items-center gap-3">
                 <div className={`w-3 h-3 rounded-full ${
                   simState === 'nominal' ? 'bg-green-500 animate-pulse' : 
@@ -107,15 +107,15 @@ export default function FloodSenseShowcase() {
                   'bg-orange-energy animate-pulse'
                 }`} />
                 <div>
-                  <h3 className="text-sm font-mono tracking-wider uppercase text-cosmic-white/80">
+                  <h3 className="text-sm font-mono tracking-wider uppercase text-cosmic-white/90 font-bold">
                     Live Drainage Network Grid
                   </h3>
-                  <p className="text-xs text-cosmic-white/40 font-mono">
+                  <p className="text-xs text-cosmic-white/60 font-mono">
                     ZONE-04 METROPOLITAN DIGITAL TWIN
                   </p>
                 </div>
               </div>
-              <div className="text-xs font-mono px-2.5 py-1 rounded bg-white/5 border border-white/10 text-cosmic-white/60">
+              <div className="text-xs font-mono px-2.5 py-1 rounded bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-cosmic-white">
                 {simState === 'nominal' && 'SYSTEM READY'}
                 {simState === 'flooding' && 'SURGE DETECTED'}
                 {simState === 'mitigated' && 'AI MITIGATION ACTIVE'}
@@ -123,7 +123,7 @@ export default function FloodSenseShowcase() {
             </div>
 
             {/* Simulated Map / Node Canvas */}
-            <div className="relative h-[280px] md:h-[340px] bg-black/40 rounded-xl border border-white/5 overflow-hidden flex items-center justify-center">
+            <div className="relative h-[280px] md:h-[340px] bg-slate-100/90 dark:bg-black/40 rounded-xl border border-slate-200 dark:border-white/5 overflow-hidden flex items-center justify-center">
               
               {/* Star grid background */}
               <div className="absolute inset-0 bg-[radial-gradient(#111111_1px,transparent_1px)] [background-size:16px_16px] opacity-45" />

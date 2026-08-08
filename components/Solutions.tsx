@@ -90,7 +90,7 @@ const SOLUTIONS: Solution[] = [
 
 export default function Solutions() {
   return (
-    <section id="solutions-list" className="py-24 relative overflow-hidden bg-[#111111]/30 border-t border-white/5">
+    <section id="solutions-list" className="py-24 relative overflow-hidden bg-slate-100/60 dark:bg-[#0c0c16]/40 border-t border-slate-200/80 dark:border-white/5 transition-colors">
       
       {/* Background glowing particles */}
       <div className="absolute top-1/3 left-1/3 w-[300px] h-[300px] bg-orange-energy/5 rounded-full blur-[100px] pointer-events-none" />
@@ -108,7 +108,7 @@ export default function Solutions() {
               Sovereign Operational Platforms
             </h2>
           </div>
-          <p className="text-cosmic-white/50 max-w-md font-sans text-sm md:text-base">
+          <p className="text-cosmic-white/70 max-w-md font-sans text-sm md:text-base">
             M87 develops high-durability software solutions designed to run in private cloud architectures, ensuring absolute system reliability, scalability, and structural data sovereignty.
           </p>
         </div>
@@ -120,7 +120,7 @@ export default function Solutions() {
             return (
               <div 
                 key={sol.id}
-                className="group p-6 rounded-2xl glass-premium border border-white/5 flex flex-col justify-between h-[360px] cursor-pointer transition-all duration-500 hover:border-orange-energy/30 hover:shadow-[0_15px_40px_rgba(255,122,26,0.12)] hover:-translate-y-2 relative overflow-hidden"
+                className="group p-6 rounded-2xl bg-white/80 dark:bg-space-black/60 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 flex flex-col justify-between h-[360px] cursor-pointer transition-all duration-500 hover:border-orange-energy/40 shadow-[0_10px_30px_-10px_rgba(79,70,229,0.08)] dark:shadow-none hover:shadow-[0_20px_40px_-10px_rgba(79,70,229,0.18)] dark:hover:shadow-[0_15px_40px_rgba(255,122,26,0.12)] hover:-translate-y-2 relative overflow-hidden"
               >
                 {/* Accent border glow effect on hover */}
                 <div className="absolute inset-0 bg-gradient-to-br from-orange-energy/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
@@ -128,16 +128,16 @@ export default function Solutions() {
                 <div className="space-y-4">
                   {/* Category Pill */}
                   <div className="flex justify-between items-center">
-                    <span className="text-[9px] font-mono tracking-widest text-cosmic-white/40 uppercase">
+                    <span className="text-[9px] font-mono tracking-widest text-cosmic-white/60 uppercase">
                       {sol.tag}
                     </span>
-                    <span className="text-[10px] font-mono text-orange-energy/40 group-hover:text-orange-energy/80 transition-colors">
+                    <span className="text-[10px] font-mono text-orange-energy/60 group-hover:text-orange-energy transition-colors font-bold">
                       [ACTIVE]
                     </span>
                   </div>
 
                   {/* Icon with 3D Rotate slightly on Hover */}
-                  <div className="p-3.5 bg-white/[0.03] border border-white/5 rounded-2xl inline-block text-orange-energy group-hover:text-[#F7F7F7] group-hover:bg-orange-energy group-hover:border-orange-energy group-hover:scale-110 transition-all duration-500">
+                  <div className="p-3.5 bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/5 rounded-2xl inline-block text-orange-energy group-hover:text-white group-hover:bg-orange-energy group-hover:border-orange-energy group-hover:scale-110 transition-all duration-500">
                     <Icon className="w-6 h-6 transition-transform duration-500 group-hover:rotate-12" />
                   </div>
 
@@ -145,19 +145,19 @@ export default function Solutions() {
                     <h3 className="text-lg font-display font-bold text-cosmic-white group-hover:text-orange-energy transition-colors">
                       {sol.title}
                     </h3>
-                    <p className="text-xs font-mono text-cosmic-white/50">
+                    <p className="text-xs font-mono text-cosmic-white/60">
                       {sol.tagline}
                     </p>
                   </div>
                 </div>
 
                 <div className="space-y-4">
-                  <p className="text-xs text-cosmic-white/60 leading-relaxed font-sans line-clamp-3">
+                  <p className="text-xs text-cosmic-white/80 leading-relaxed font-sans line-clamp-3">
                     {sol.description}
                   </p>
                   
                   {/* Action Link */}
-                  <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold tracking-wider uppercase pt-4 border-t border-white/5 group-hover:gap-2 transition-all">
+                  <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold tracking-wider uppercase pt-4 border-t border-slate-200/80 dark:border-white/5 group-hover:gap-2 transition-all">
                     Initialize System <ArrowRight className="w-3 h-3" />
                   </div>
                 </div>

@@ -135,7 +135,7 @@ export default function ExecutiveDashboard() {
   };
 
   return (
-    <section id="executive-dashboard" className="py-24 relative overflow-hidden bg-space-black border-t border-white/5">
+    <section id="executive-dashboard" className="py-24 relative overflow-hidden bg-slate-50 dark:bg-space-black border-t border-slate-200/80 dark:border-white/5 transition-colors">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-orange-energy/5 rounded-full blur-[140px] pointer-events-none animate-slow-pulse" />
 
       <div className="max-w-7xl mx-auto px-6 relative z-10">
@@ -154,33 +154,33 @@ export default function ExecutiveDashboard() {
         </div>
 
         {/* Curved Floating Monitor Simulation (Glassmorphism + Subtle Glow) */}
-        <div className="relative max-w-5xl mx-auto p-4 md:p-6 rounded-3xl bg-[#111111]/90 border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_80px_rgba(255,122,26,0.05)] overflow-hidden">
+        <div className="relative max-w-5xl mx-auto p-4 md:p-6 rounded-3xl bg-white/90 dark:bg-[#0c0c16]/90 backdrop-blur-2xl border border-slate-200/90 dark:border-white/10 shadow-[0_15px_40px_rgba(79,70,229,0.08)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.9),0_0_80px_rgba(255,122,26,0.05)] overflow-hidden">
           
           {/* Subtle horizontal curved light flare reflection on top */}
           <div className="absolute top-0 left-10 right-10 h-[1px] bg-gradient-to-r from-transparent via-orange-energy/35 to-transparent" />
           
           {/* Interactive Screen Dashboard Header */}
-          <div className="flex flex-col sm:flex-row justify-between items-center border-b border-white/5 pb-4 mb-6 gap-4 font-mono">
+          <div className="flex flex-col sm:flex-row justify-between items-center border-b border-slate-200/80 dark:border-white/5 pb-4 mb-6 gap-4 font-mono">
             
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-2 px-3 py-1 bg-white/5 rounded border border-white/10 text-xs font-bold text-cosmic-white/80">
+              <div className="flex items-center gap-2 px-3 py-1 bg-slate-100 dark:bg-white/5 rounded border border-slate-200 dark:border-white/10 text-xs font-bold text-cosmic-white/80">
                 <Database className="w-3.5 h-3.5 text-orange-energy animate-pulse" />
                 SOVEREIGN DATABASE CONNECTED
               </div>
-              <div className="text-[10px] text-cosmic-white/40 uppercase tracking-widest hidden md:block">
+              <div className="text-[10px] text-cosmic-white/50 uppercase tracking-widest hidden md:block">
                 REF_ID: M87-OS-V4.2.1-LIVE
               </div>
             </div>
 
             {/* Simulated Live status and controls */}
             <div className="flex items-center gap-4">
-              <div className="flex items-center gap-1.5 text-xs text-cosmic-white/60">
+              <div className="flex items-center gap-1.5 text-xs text-cosmic-white/70">
                 <span className="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse inline-block" />
                 LIVE STREAMING
               </div>
               <button 
                 onClick={() => setIsPlaying(!isPlaying)}
-                className="p-1.5 rounded bg-white/5 hover:bg-orange-energy hover:text-space-black transition-all cursor-pointer text-cosmic-white border border-white/10"
+                className="p-1.5 rounded bg-slate-100 dark:bg-white/5 hover:bg-orange-energy hover:text-white dark:hover:text-space-black transition-all cursor-pointer text-cosmic-white border border-slate-200 dark:border-white/10"
               >
                 {isPlaying ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
               </button>
@@ -192,7 +192,7 @@ export default function ExecutiveDashboard() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
             
             {/* Live SVG Telemetry Chart (7 cols) */}
-            <div className="lg:col-span-7 flex flex-col justify-between p-5 rounded-2xl bg-black/40 border border-white/5 relative overflow-hidden">
+            <div className="lg:col-span-7 flex flex-col justify-between p-5 rounded-2xl bg-slate-100/90 dark:bg-black/40 border border-slate-200/80 dark:border-white/5 relative overflow-hidden">
               <div>
                 <div className="flex justify-between items-start mb-4">
                   <div>

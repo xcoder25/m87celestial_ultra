@@ -79,7 +79,7 @@ export default function ContactSection() {
   };
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-[#050505] border-t border-white/5">
+    <section id="contact" className="py-24 relative overflow-hidden bg-space-black border-t border-slate-200/80 dark:border-white/5 transition-colors">
       <div className="absolute top-1/4 left-1/3 w-[500px] h-[500px] bg-orange-energy/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-electric-blue/5 rounded-full blur-[120px] pointer-events-none" />
 
@@ -93,7 +93,7 @@ export default function ContactSection() {
           <h2 className="text-4xl md:text-5xl font-display font-medium tracking-tight text-cosmic-white mb-4">
             Initialize Project Inquiry
           </h2>
-          <p className="text-cosmic-white/60 max-w-2xl mx-auto font-sans text-base md:text-lg">
+          <p className="text-cosmic-white/70 max-w-2xl mx-auto font-sans text-base md:text-lg">
             M87 Intelligence builds custom enterprise software, deploys state-of-the-art AI systems, and engineers advanced smart IoT hardware solutions—with FloodSense representing one of our pioneering public utility deployments.
           </p>
         </div>
@@ -102,11 +102,11 @@ export default function ContactSection() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           
           {/* Column 1: Contact Form (7 cols) */}
-          <div className="lg:col-span-7 p-6 md:p-8 rounded-2xl glass-premium border border-white/5 flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-7 p-6 md:p-8 rounded-2xl bg-white/80 dark:bg-space-black/60 backdrop-blur-xl border border-slate-200/90 dark:border-white/10 shadow-[0_10px_30px_-10px_rgba(79,70,229,0.08)] dark:shadow-none flex flex-col justify-between relative overflow-hidden">
             
             <div className="space-y-6">
               
-              <div className="flex items-center gap-2 text-xs font-mono text-orange-energy uppercase tracking-widest border-b border-white/5 pb-4">
+              <div className="flex items-center gap-2 text-xs font-mono text-orange-energy uppercase tracking-widest border-b border-slate-200/80 dark:border-white/5 pb-4 font-bold">
                 <Calendar className="w-4 h-4 text-orange-energy" /> 
                 Schedule Sovereign Presentation Briefing
               </div>
@@ -118,7 +118,7 @@ export default function ContactSection() {
                   </div>
                   <div className="space-y-1">
                     <h4 className="text-lg font-display font-bold text-cosmic-white">BRIEFING INITIATED SUCCESSFULLY</h4>
-                    <p className="text-sm text-cosmic-white/60 leading-relaxed max-w-sm">
+                    <p className="text-sm text-cosmic-white/70 leading-relaxed max-w-sm">
                       Our Executive Operations team has registered your secure dispatch. An operational advisor will verify your organization credentials within 12 business hours.
                     </p>
                   </div>
@@ -129,74 +129,74 @@ export default function ContactSection() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     {/* Name */}
                     <div className="space-y-2">
-                      <label className="text-[10px] font-mono tracking-widest text-cosmic-white/40 uppercase">Full Delegate Name</label>
+                      <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Full Delegate Name</label>
                       <input 
                         type="text" 
                         required
                         placeholder="Dr. David Alao"
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
                       />
                     </div>
                     {/* Organization */}
                     <div className="space-y-2">
-                      <label className="text-[10px] font-mono tracking-widest text-cosmic-white/40 uppercase">Agency / Organization</label>
+                      <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Agency / Organization</label>
                       <input 
                         type="text" 
                         placeholder="Ministry of Spatial Development"
                         value={formData.org}
                         onChange={(e) => setFormData({ ...formData, org: e.target.value })}
-                        className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
+                        className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
                       />
                     </div>
                   </div>
 
                   {/* Email */}
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/40 uppercase">Secure Corporate Email</label>
+                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Secure Corporate Email</label>
                     <input 
                       type="email" 
                       required
                       placeholder="alao@ministry.gov.ng"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all"
                     />
                   </div>
 
                   {/* Primary Solutions Interest */}
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/40 uppercase">Primary Platform Area</label>
+                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Primary Platform Area</label>
                     <select 
                       value={formData.interest}
                       onChange={(e) => setFormData({ ...formData, interest: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all cursor-pointer font-sans"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all cursor-pointer font-sans"
                     >
-                      <option value="custom_software">Custom Enterprise Software Engineering</option>
-                      <option value="ai_systems">Artificial Intelligence & LLM Solutions</option>
-                      <option value="iot_hardware">Smart IoT & Hardware Projects</option>
-                      <option value="floodsense">FloodSense™ Flash Flood AI</option>
-                      <option value="safecity">SafeCity™ Multi-Sensor Platform</option>
-                      <option value="cityvision">CityVision™ Computer Vision Core</option>
+                      <option value="custom_software" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Custom Enterprise Software Engineering</option>
+                      <option value="ai_systems" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Artificial Intelligence & LLM Solutions</option>
+                      <option value="iot_hardware" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">Smart IoT & Hardware Projects</option>
+                      <option value="floodsense" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">FloodSense™ Flash Flood AI</option>
+                      <option value="safecity" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">SafeCity™ Multi-Sensor Platform</option>
+                      <option value="cityvision" className="bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100">CityVision™ Computer Vision Core</option>
                     </select>
                   </div>
 
                   {/* Notes */}
                   <div className="space-y-2">
-                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/40 uppercase">Executive Briefing Brief</label>
+                    <label className="text-[10px] font-mono tracking-widest text-cosmic-white/60 uppercase">Executive Briefing Brief</label>
                     <textarea 
                       rows={4}
                       placeholder="Detail local challenges, existing drainage sensors, and primary logistical goals..."
                       value={formData.notes}
                       onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-                      className="w-full px-4 py-3 rounded-xl bg-black/40 border border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all font-sans"
+                      className="w-full px-4 py-3 rounded-xl bg-slate-100/90 dark:bg-black/40 border border-slate-200 dark:border-white/10 text-cosmic-white text-sm focus:border-orange-energy focus:ring-1 focus:ring-orange-energy outline-none transition-all font-sans"
                     />
                   </div>
 
                   <button 
                     type="submit"
-                    className="w-full py-3.5 rounded-xl bg-orange-energy text-space-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-orange-energy/90 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-orange-energy/20"
+                    className="w-full py-3.5 rounded-xl bg-orange-energy text-white dark:text-space-black text-xs font-mono uppercase font-bold tracking-wider hover:bg-orange-energy/90 transition-all flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-orange-energy/20"
                   >
                     <ShieldCheck className="w-4 h-4" /> Schedule Secure Briefing
                   </button>
@@ -212,9 +212,9 @@ export default function ContactSection() {
           <div className="lg:col-span-5 flex flex-col justify-between gap-6">
             
             {/* Office Nodes Directory */}
-            <div className="p-6 rounded-2xl bg-[#111111]/40 border border-white/5 flex flex-col justify-between min-h-[240px] relative overflow-hidden">
+            <div className="p-6 rounded-2xl bg-white/80 dark:bg-[#111111]/40 border border-slate-200/90 dark:border-white/5 flex flex-col justify-between min-h-[240px] relative overflow-hidden shadow-sm">
               <div className="space-y-4">
-                <h3 className="text-xs font-mono text-cosmic-white/40 tracking-widest uppercase">
+                <h3 className="text-xs font-mono text-cosmic-white/60 tracking-widest uppercase">
                   GLOBAL MISSION SITES
                 </h3>
                 
