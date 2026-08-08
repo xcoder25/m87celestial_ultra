@@ -27,7 +27,6 @@ import {
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import M87Chatbot from '@/components/M87Chatbot';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
 // Curriculum data snapshots
 const CURRICULUM_LEVELS = [
@@ -863,7 +862,6 @@ Preferred Track: ${formData.program}`;
 
       {/* Floating Chatbots */}
       <M87Chatbot />
-      <FloatingWhatsApp />
 
     </div>
   );

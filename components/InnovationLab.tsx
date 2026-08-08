@@ -113,21 +113,6 @@ export default function InnovationLab() {
           </p>
         </div>
 
-        {/* Big Central Manifesto Quote - Tesla/SpaceX style */}
-        <div className="my-20 py-16 border-y border-slate-200/80 dark:border-white/5 relative overflow-hidden text-center bg-white/60 dark:bg-white/[0.01] rounded-2xl">
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-orange-energy/[0.02] to-transparent" />
-          <span className="text-orange-energy text-xs font-mono tracking-[0.4em] uppercase block mb-4">
-            OUR CORE DISCIPLINE
-          </span>
-          <blockquote className="text-4xl md:text-7xl font-display font-medium tracking-tight text-cosmic-white leading-tight max-w-4xl mx-auto px-4">
-            &ldquo;We don&apos;t build software. <br />
-            We build <span className="text-orange-energy font-extrabold relative glow-orange">intelligence</span>.&rdquo;
-          </blockquote>
-          <span className="text-cosmic-white/40 text-xs font-mono block mt-6">
-            M87 EXECUTIVE BOARD • SOVEREIGN TECH INITIATIVE
-          </span>
-        </div>
-
         {/* Classified Projects Matrix and Live Lab Terminal */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           

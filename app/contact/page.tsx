@@ -4,7 +4,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ContactSection from '@/components/ContactSection';
 import M87Chatbot from '@/components/M87Chatbot';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { Building2, Mail, Phone, ShieldCheck, MapPin, Sparkles } from 'lucide-react';
 
 export default function ContactPage() {
@@ -42,7 +41,6 @@ export default function ContactPage() {
 
       <Footer />
       <M87Chatbot />
-      <FloatingWhatsApp />
     </div>
   );
 }

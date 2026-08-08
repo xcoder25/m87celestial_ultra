@@ -3,8 +3,8 @@
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import AboutM87 from '@/components/AboutM87';
+import TeamSection from '@/components/TeamSection';
 import M87Chatbot from '@/components/M87Chatbot';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { ShieldCheck, MapPin, Globe, Award, ArrowRight, Building, CheckCircle2 } from 'lucide-react';
 
 export default function AboutPage() {
@@ -42,6 +42,9 @@ export default function AboutPage() {
 
           {/* Manifesto & Core Stats */}
           <AboutM87 />
+
+          {/* Team Leadership */}
+          <TeamSection />
 
           {/* Operational Headquarters Matrix */}
           <div className="space-y-8 pt-8 border-t border-slate-200 dark:border-white/10">
@@ -83,7 +86,6 @@ export default function AboutPage() {
 
       <Footer />
       <M87Chatbot />
-      <FloatingWhatsApp />
     </div>
   );
 }

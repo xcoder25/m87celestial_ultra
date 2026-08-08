@@ -4,7 +4,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import FloodSenseShowcase from '@/components/FloodSenseShowcase';
 import M87Chatbot from '@/components/M87Chatbot';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { CloudRain, ShieldCheck, Waves, MapPin, Cpu, ArrowRight, Zap, CheckCircle2 } from 'lucide-react';
 
 export default function FloodSensePage() {
@@ -97,7 +96,6 @@ export default function FloodSensePage() {
 
       <Footer />
       <M87Chatbot />
-      <FloatingWhatsApp />
     </div>
   );
 }

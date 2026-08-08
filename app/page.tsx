@@ -5,17 +5,15 @@ import { motion } from 'motion/react';
 import Header from '@/components/Header';
 import M87BlackHoleCanvas from '@/components/M87BlackHoleCanvas';
 import AboutM87 from '@/components/AboutM87';
+import TeamSection from '@/components/TeamSection';
 import Solutions from '@/components/Solutions';
 import FloodSenseShowcase from '@/components/FloodSenseShowcase';
 import IndustriesGlobe from '@/components/IndustriesGlobe';
 import InnovationLab from '@/components/InnovationLab';
-import ProjectsTimeline from '@/components/ProjectsTimeline';
-import ExecutiveDashboard from '@/components/ExecutiveDashboard';
 import TechnologiesOrbit from '@/components/TechnologiesOrbit';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import M87Chatbot from '@/components/M87Chatbot';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 
 // Premium Partners metadata
 const PARTNERS = [
@@ -170,8 +168,11 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Core manifesto and stats */}
+      {/* About M87 Intelligence */}
       <AboutM87 />
+
+      {/* Sovereign Leadership & Team */}
+      <TeamSection />
 
       {/* Dedicated Portal Quick Navigation Cards */}
       <section className="py-20 bg-slate-50 dark:bg-[#080812] border-t border-slate-200/80 dark:border-white/5 transition-colors">
@@ -260,11 +261,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Real engagement outcomes timeline */}
-      <ProjectsTimeline />
-
-      {/* Curved Monitor Executive HUD previews */}
-      <ExecutiveDashboard />
 
       {/* Orbital tech ring system */}
       <TechnologiesOrbit />
@@ -336,8 +332,6 @@ export default function Home() {
       {/* Sovereign AI Floating Chatbot */}
       <M87Chatbot />
 
-      {/* Floating WhatsApp Button */}
-      <FloatingWhatsApp />
     </div>
   );
 }

@@ -65,14 +65,9 @@ export default function Header() {
           >
             <div className="relative w-9 h-9 rounded-full overflow-hidden border border-slate-200 dark:border-white/10 group-hover:border-orange-energy/50 transition-all duration-500 shadow-md shrink-0">
               <img 
-                src="/m87light.jpg" 
-                alt="M87 Intelligence Dark Mode Logo" 
-                className="w-full h-full object-cover hidden dark:block group-hover:scale-110 transition-transform duration-500" 
-              />
-              <img 
-                src="/m87deep.jpg" 
-                alt="M87 Intelligence Light Mode Logo" 
-                className="w-full h-full object-cover block dark:hidden group-hover:scale-110 transition-transform duration-500" 
+                src={theme === 'dark' ? '/m87light.jpg' : '/m87deep.jpg'} 
+                alt="M87 Intelligence Logo" 
+                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
               />
             </div>
             <div className="flex flex-col">

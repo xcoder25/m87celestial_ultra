@@ -59,10 +59,26 @@ export default function ContactSection() {
     notes: ''
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!formData.name || !formData.email) return;
-    
+
+    // Save to Firestore contact_submissions collection
+    try {
+      const { saveContactSubmission } = await import('@/lib/firestore');
+      await saveContactSubmission({
+        name: formData.name,
+        email: formData.email,
+        agency: formData.org || 'Independent / Partner',
+        systemInterest: formData.interest,
+        message: formData.notes || 'No extra notes provided.',
+        timestamp: new Date().toISOString().replace('T', ' ').slice(0, 19),
+        isRead: false,
+      });
+    } catch (err) {
+      console.error('Failed to save contact submission to Firestore:', err);
+    }
+
     setFormSubmitted(true);
     setTimeout(() => {
       setFormSubmitted(false);

@@ -4,7 +4,6 @@ import { useState } from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import M87Chatbot from '@/components/M87Chatbot';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import Solutions from '@/components/Solutions';
 import { 
   ShieldCheck, 
@@ -119,7 +118,6 @@ export default function SolutionsPage() {
 
       <Footer />
       <M87Chatbot />
-      <FloatingWhatsApp />
     </div>
   );
 }

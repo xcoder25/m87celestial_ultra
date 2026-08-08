@@ -4,7 +4,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import ExecutiveDashboard from '@/components/ExecutiveDashboard';
 import M87Chatbot from '@/components/M87Chatbot';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { Tv, Activity, ShieldCheck, Database, Server, RefreshCw, Lock } from 'lucide-react';
 
 export default function DashboardPage() {
@@ -75,7 +74,6 @@ export default function DashboardPage() {
 
       <Footer />
       <M87Chatbot />
-      <FloatingWhatsApp />
     </div>
   );
 }

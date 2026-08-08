@@ -4,7 +4,6 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import InnovationLab from '@/components/InnovationLab';
 import M87Chatbot from '@/components/M87Chatbot';
-import FloatingWhatsApp from '@/components/FloatingWhatsApp';
 import { Lock, Cpu, Compass, Layers, Activity, ArrowRight, ShieldAlert, Sparkles } from 'lucide-react';
 
 export default function InnovationLabPage() {
@@ -85,7 +84,6 @@ export default function InnovationLabPage() {
 
       <Footer />
       <M87Chatbot />
-      <FloatingWhatsApp />
     </div>
   );
 }
