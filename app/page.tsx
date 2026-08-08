@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { ArrowRight, Sparkles, ShieldCheck, Play, Layers, MessageSquare, Anchor, Building } from 'lucide-react';
 import { motion } from 'motion/react';
 import Header from '@/components/Header';
@@ -10,6 +11,7 @@ import TechnologiesOrbit from '@/components/TechnologiesOrbit';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 import M87Chatbot from '@/components/M87Chatbot';
+import SplashScreen from '@/components/SplashScreen';
 
 // Premium Partners metadata
 const PARTNERS = [
@@ -48,6 +50,20 @@ const TESTIMONIALS = [
 ];
 
 export default function Home() {
+  const [showSplash, setShowSplash] = useState(false);
+
+  useEffect(() => {
+    const seen = sessionStorage.getItem('m87_splash_seen');
+    if (!seen) {
+      setShowSplash(true);
+    }
+  }, []);
+
+  const handleSplashComplete = () => {
+    sessionStorage.setItem('m87_splash_seen', '1');
+    setShowSplash(false);
+  };
+
   const handleScrollTo = (id: string) => {
     const el = document.querySelector(id);
     if (el) {
@@ -56,7 +72,9 @@ export default function Home() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] dark:bg-space-black text-cosmic-white overflow-hidden transition-colors duration-700" id="home">
+    <>
+      {showSplash && <SplashScreen onComplete={handleSplashComplete} />}
+      <div className="relative min-h-screen bg-[#f8fafc] dark:bg-space-black text-cosmic-white overflow-hidden transition-colors duration-700" id="home">
       
       {/* High-tech ambient grid backdrop */}
       <div className="fixed inset-0 tech-grid-bg pointer-events-none z-0 opacity-60" />
@@ -189,31 +207,31 @@ export default function Home() {
               <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Explore Solutions <ArrowRight className="w-3 h-3" /></div>
             </a>
 
-            <a href="/floodsense" className="p-6 rounded-2xl bg-white/80 dark:bg-space-black/60 border border-slate-200/90 dark:border-white/10 hover:border-orange-energy/50 hover:shadow-lg transition-all space-y-4 group">
+            <a href="/education" className="p-6 rounded-2xl bg-white/80 dark:bg-space-black/60 border border-slate-200/90 dark:border-white/10 hover:border-orange-energy/50 hover:shadow-lg transition-all space-y-4 group">
               <div className="p-3 bg-electric-blue/10 text-electric-blue rounded-xl w-fit group-hover:scale-110 transition-transform">
                 <Sparkles className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">FloodSense™ Deep-Dive</h3>
-              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Interactive simulator, IoT ultrasonic telemetry node grid, and surge warnings.</p>
-              <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Launch FloodSense Demo <ArrowRight className="w-3 h-3" /></div>
+              <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Robotics &amp; AI Academy</h3>
+              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Sovereign training curricula, hardware kits, and K-12 private school integrations.</p>
+              <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Explore Academy <ArrowRight className="w-3 h-3" /></div>
             </a>
 
-            <a href="/dashboard" className="p-6 rounded-2xl bg-white/80 dark:bg-space-black/60 border border-slate-200/90 dark:border-white/10 hover:border-orange-energy/50 hover:shadow-lg transition-all space-y-4 group">
+            <a href="/about" className="p-6 rounded-2xl bg-white/80 dark:bg-space-black/60 border border-slate-200/90 dark:border-white/10 hover:border-orange-energy/50 hover:shadow-lg transition-all space-y-4 group">
               <div className="p-3 bg-green-500/10 text-green-500 rounded-xl w-fit group-hover:scale-110 transition-transform">
-                <Play className="w-6 h-6" />
-              </div>
-              <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Executive Dashboard</h3>
-              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Live streaming GIS HUD for municipal command room directors.</p>
-              <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Open Command Room <ArrowRight className="w-3 h-3" /></div>
-            </a>
-
-            <a href="/innovation-lab" className="p-6 rounded-2xl bg-white/80 dark:bg-space-black/60 border border-slate-200/90 dark:border-white/10 hover:border-orange-energy/50 hover:shadow-lg transition-all space-y-4 group">
-              <div className="p-3 bg-purple-500/10 text-purple-500 rounded-xl w-fit group-hover:scale-110 transition-transform">
                 <ShieldCheck className="w-6 h-6" />
               </div>
-              <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Innovation R&amp;D Lab</h3>
-              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">High-altitude UAV drone swarms, satellite SAR elevation mapping, &amp; neural chips.</p>
-              <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Inspect Research <ArrowRight className="w-3 h-3" /></div>
+              <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Our Sovereign Charter</h3>
+              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Learn about our state-level data security protocols and leadership team.</p>
+              <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Read Our Story <ArrowRight className="w-3 h-3" /></div>
+            </a>
+
+            <a href="/contact" className="p-6 rounded-2xl bg-white/80 dark:bg-space-black/60 border border-slate-200/90 dark:border-white/10 hover:border-orange-energy/50 hover:shadow-lg transition-all space-y-4 group">
+              <div className="p-3 bg-purple-500/10 text-purple-500 rounded-xl w-fit group-hover:scale-110 transition-transform">
+                <Play className="w-6 h-6" />
+              </div>
+              <h3 className="text-lg font-bold font-display group-hover:text-orange-energy transition-colors">Client Command Portal</h3>
+              <p className="text-xs text-cosmic-white/70 font-sans leading-relaxed">Request executive presentation, secure consultation, or sign in as administrator.</p>
+              <div className="flex items-center gap-1 text-[10px] font-mono text-orange-energy font-bold uppercase pt-2">Get In Touch <ArrowRight className="w-3 h-3" /></div>
             </a>
           </div>
         </div>
@@ -319,5 +337,6 @@ export default function Home() {
       <M87Chatbot />
 
     </div>
+    </>
   );
 }

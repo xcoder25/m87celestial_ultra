@@ -91,23 +91,23 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="text-xs font-mono text-orange-energy tracking-widest uppercase">SYSTEM SOLUTIONS</h4>
             <ul className="text-xs text-cosmic-white/70 space-y-2">
-              <li><a href="/floodsense" className="hover:text-orange-energy transition-colors">FloodSense™ Storm Forecasting</a></li>
+              <li><a href="/solutions" className="hover:text-orange-energy transition-colors">FloodSense™ Storm Forecasting</a></li>
               <li><a href="/solutions" className="hover:text-orange-energy transition-colors">SafeCity™ Computer Vision</a></li>
-              <li><a href="/dashboard" className="hover:text-orange-energy transition-colors">CityVision™ Central OS</a></li>
+              <li><a href="/solutions" className="hover:text-orange-energy transition-colors">CityVision™ Central OS</a></li>
               <li><a href="/solutions" className="hover:text-orange-energy transition-colors">Digital Twin™ 3D Mapping</a></li>
               <li><a href="/solutions" className="hover:text-orange-energy transition-colors">Environmental Intelligence</a></li>
             </ul>
           </div>
 
-          {/* Col 3: Lab */}
+          {/* Col 3: Capabilities */}
           <div className="space-y-4">
-            <h4 className="text-xs font-mono text-orange-energy tracking-widest uppercase">INNOVATION HUB</h4>
+            <h4 className="text-xs font-mono text-orange-energy tracking-widest uppercase">CAPABILITIES</h4>
             <ul className="text-xs text-cosmic-white/70 space-y-2">
-              <li><a href="/innovation-lab" className="hover:text-orange-energy transition-colors">Geospatial Satellite Modeling</a></li>
-              <li><a href="/innovation-lab" className="hover:text-orange-energy transition-colors">Autonomous Patrol Drones</a></li>
-              <li><a href="/innovation-lab" className="hover:text-orange-energy transition-colors">Industrial Robotics Systems</a></li>
-              <li><a href="/innovation-lab" className="hover:text-orange-energy transition-colors">Predictive Threat Intelligence</a></li>
-              <li><a href="/innovation-lab" className="hover:text-orange-energy transition-colors">Enterprise LLM Tuning</a></li>
+              <li><a href="/solutions" className="hover:text-orange-energy transition-colors">Geospatial Satellite Modeling</a></li>
+              <li><a href="/solutions" className="hover:text-orange-energy transition-colors">Autonomous Patrol Drones</a></li>
+              <li><a href="/solutions" className="hover:text-orange-energy transition-colors">Industrial Robotics Systems</a></li>
+              <li><a href="/solutions" className="hover:text-orange-energy transition-colors">Predictive Threat Intelligence</a></li>
+              <li><a href="/solutions" className="hover:text-orange-energy transition-colors">Enterprise LLM Tuning</a></li>
               <li><a href="/education" className="text-orange-energy hover:text-orange-energy/80 font-bold transition-colors">AI &amp; Robotics Education ↗</a></li>
             </ul>
           </div>

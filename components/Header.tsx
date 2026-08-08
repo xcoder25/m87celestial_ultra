@@ -23,9 +23,6 @@ export default function Header() {
   const menuItems = [
     { label: 'Home', href: '/' },
     { label: 'Solutions', href: '/solutions' },
-    { label: 'FloodSense™', href: '/floodsense' },
-    { label: 'Dashboard', href: '/dashboard' },
-    { label: 'Innovation Lab', href: '/innovation-lab' },
     { label: 'Education', href: '/education' },
     { label: 'About', href: '/about' },
     { label: 'Contact', href: '/contact' },
