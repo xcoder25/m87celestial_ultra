@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import { auth, onSafeAuthStateChanged, isFirebaseConfigured } from '@/lib/firebase';
 import {
   subscribeContactSubmissions,
   markSubmissionRead,
@@ -23,9 +23,14 @@ export default function AdminMessagesPage() {
   const [loadingMsgs, setLoadingMsgs] = useState(true);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
-      if (!u) { router.push('/admin'); return; }
-      setUserEmail(u.email ?? '');
+    const unsub = onSafeAuthStateChanged((u) => {
+      if (!u) {
+        if (isFirebaseConfigured) {
+          router.push('/admin');
+          return;
+        }
+      }
+      setUserEmail(u?.email ?? 'admin@m87celestial.com');
       setAuthLoading(false);
     });
     return () => unsub();

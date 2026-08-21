@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import { auth, onSafeAuthStateChanged, isFirebaseConfigured } from '@/lib/firebase';
 import {
   addTeamMember,
   updateTeamMember,
@@ -29,7 +29,6 @@ import {
 } from 'lucide-react';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import AdminHeader from '@/components/admin/AdminHeader';
-import { useRef } from 'react';
 
 const COLOR_OPTIONS = [
   { label: 'Orange', value: 'orange', class: 'from-orange-500/20 to-purple-600/20 border-orange-500/30 text-orange-500' },
@@ -60,11 +59,16 @@ export default function AdminTeamPage() {
   const [uploadProgress, setUploadProgress] = useState<number>(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
-  // Auth guard
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, (u) => {
-      if (!u) { router.push('/admin'); return; }
-      setUserEmail(u.email ?? '');
+    const unsub = onSafeAuthStateChanged((u) => {
+      if (!u) {
+        // if firebase is unconfigured, allow guest preview or redirect
+        if (isFirebaseConfigured) {
+          router.push('/admin');
+          return;
+        }
+      }
+      setUserEmail(u?.email ?? 'admin@m87celestial.com');
       setAuthLoading(false);
     });
     return () => unsub();

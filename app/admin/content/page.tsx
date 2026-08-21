@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { onAuthStateChanged, signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { signOut } from 'firebase/auth';
+import { auth, onSafeAuthStateChanged, isFirebaseConfigured } from '@/lib/firebase';
 import { getSiteConfig, saveSiteConfig, DEFAULT_SITE_CONFIG } from '@/lib/firestore';
 import type { SiteConfig } from '@/lib/firestore';
 import { Settings, Save, Check, Phone, Mail, MapPin, Globe, Loader2 } from 'lucide-react';
@@ -20,9 +20,14 @@ export default function AdminContentPage() {
   const [config, setConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
 
   useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (u) => {
-      if (!u) { router.push('/admin'); return; }
-      setUserEmail(u.email ?? '');
+    const unsub = onSafeAuthStateChanged(async (u) => {
+      if (!u) {
+        if (isFirebaseConfigured) {
+          router.push('/admin');
+          return;
+        }
+      }
+      setUserEmail(u?.email ?? 'admin@m87celestial.com');
       setAuthLoading(false);
       // Load config from Firestore
       const fetched = await getSiteConfig();

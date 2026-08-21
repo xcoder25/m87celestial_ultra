@@ -2,20 +2,20 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import { signInWithEmailAndPassword, onAuthStateChanged, signOut, User } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
+import { signInWithEmailAndPassword, signOut, User } from 'firebase/auth';
+import { auth, onSafeAuthStateChanged, isFirebaseConfigured } from '@/lib/firebase';
 import { 
   ShieldCheck, 
   Lock, 
-  Mail,
+  Mail, 
   KeyRound, 
   Users, 
   Inbox, 
   Settings, 
   Activity, 
-  ArrowRight,
-  Server,
-  AlertCircle
+  ArrowRight, 
+  Server, 
+  AlertCircle 
 } from 'lucide-react';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import AdminHeader from '@/components/admin/AdminHeader';
@@ -29,8 +29,8 @@ export default function AdminPage() {
   const [signingIn, setSigningIn] = useState(false);
 
   useEffect(() => {
-    // Listen to Firebase Auth state — persists across refreshes
-    const unsubscribe = onAuthStateChanged(auth, (firebaseUser) => {
+    // Listen to Firebase Auth state safely
+    const unsubscribe = onSafeAuthStateChanged((firebaseUser) => {
       setUser(firebaseUser);
       setLoading(false);
     });
