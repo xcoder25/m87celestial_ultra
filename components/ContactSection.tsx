@@ -30,13 +30,32 @@ interface ContactNode {
 
 export default function ContactSection() {
   const [siteConfig, setSiteConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
-  const [selectedOffice, setSelectedOffice] = useState<ContactNode>({
-    city: 'Lagos',
-    region: 'West Africa Office',
-    address: DEFAULT_SITE_CONFIG.lagosAddress,
-    phone: DEFAULT_SITE_CONFIG.phone,
-    coords: '6.4281° N, 3.4219° E',
-  });
+
+  const officeNodes: ContactNode[] = [
+    {
+      city: 'Lagos',
+      region: 'West Africa Office',
+      address: siteConfig.lagosAddress || DEFAULT_SITE_CONFIG.lagosAddress,
+      phone: siteConfig.phone || DEFAULT_SITE_CONFIG.phone,
+      coords: '6.4281° N, 3.4219° E',
+    },
+    {
+      city: 'Abu Dhabi',
+      region: 'Gulf & Energy Node',
+      address: siteConfig.abuDhabiAddress || DEFAULT_SITE_CONFIG.abuDhabiAddress,
+      phone: '+971 (2) 612-8700',
+      coords: '24.5025° N, 54.3881° E',
+    },
+    {
+      city: 'London',
+      region: 'European Operations Node',
+      address: 'One Canada Square, Canary Wharf, London, UK',
+      phone: '+44 (20) 7183-8700',
+      coords: '51.5048° N, 0.0195° W',
+    }
+  ];
+
+  const [selectedOffice, setSelectedOffice] = useState<ContactNode>(officeNodes[0]);
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -45,8 +64,8 @@ export default function ContactSection() {
       setSiteConfig(cfg);
       setSelectedOffice(prev => ({
         ...prev,
-        address: cfg.lagosAddress || prev.address,
-        phone: cfg.phone || prev.phone,
+        address: prev.city === 'Lagos' ? (cfg.lagosAddress || prev.address) : prev.city === 'Abu Dhabi' ? (cfg.abuDhabiAddress || prev.address) : prev.address,
+        phone: prev.city === 'Lagos' ? (cfg.phone || prev.phone) : prev.phone,
       }));
     });
     return () => unsub();
@@ -260,7 +279,7 @@ export default function ContactSection() {
 
               {/* Node Buttons */}
               <div className="grid grid-cols-3 gap-2">
-                {OFFICE_NODES.map((node) => (
+                {officeNodes.map((node) => (
                   <button
                     key={node.city}
                     onClick={() => setSelectedOffice(node)}
