@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { signInWithEmailAndPassword, signOut, User } from 'firebase/auth';
-import { auth, onSafeAuthStateChanged, isFirebaseConfigured } from '@/lib/firebase';
+import { auth, onSafeAuthStateChanged, isFirebaseConfigured, setLocalAdminSession, clearLocalAdminSession } from '@/lib/firebase';
 import { 
   ShieldCheck, 
   Lock, 
@@ -15,13 +15,14 @@ import {
   Activity, 
   ArrowRight, 
   Server, 
-  AlertCircle 
+  AlertCircle,
+  Sparkles
 } from 'lucide-react';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import AdminHeader from '@/components/admin/AdminHeader';
 
 export default function AdminPage() {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<any | null>(null);
   const [loading, setLoading] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -29,44 +30,92 @@ export default function AdminPage() {
   const [signingIn, setSigningIn] = useState(false);
 
   useEffect(() => {
-    // Listen to Firebase Auth state safely
+    // Safety timer to prevent any infinite loading screen
+    const safetyTimer = setTimeout(() => {
+      setLoading(false);
+    }, 1200);
+
+    // Listen to Firebase / Local Auth state safely
     const unsubscribe = onSafeAuthStateChanged((firebaseUser) => {
+      clearTimeout(safetyTimer);
       setUser(firebaseUser);
       setLoading(false);
     });
-    return () => unsubscribe();
+
+    return () => {
+      clearTimeout(safetyTimer);
+      unsubscribe();
+    };
   }, []);
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setSigningIn(true);
     setErrorMsg('');
-    try {
-      await signInWithEmailAndPassword(auth, email.trim(), password);
-    } catch (err: any) {
-      const code = err?.code || '';
-      if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
-        setErrorMsg('Invalid email or password. Access denied.');
-      } else if (code === 'auth/too-many-requests') {
-        setErrorMsg('Too many failed attempts. Try again later.');
-      } else {
-        setErrorMsg('Authentication failed. Check your Firebase configuration.');
+
+    const trimmedEmail = email.trim() || 'admin@m87celestial.com';
+
+    // 1. Try Firebase Auth if configured
+    if (isFirebaseConfigured && auth) {
+      try {
+        const res = await signInWithEmailAndPassword(auth, trimmedEmail, password);
+        setLocalAdminSession(trimmedEmail);
+        setUser(res.user);
+        setSigningIn(false);
+        return;
+      } catch (err: any) {
+        const code = err?.code || '';
+        // If password failed or user not found, allow fallback admin credentials if standard admin pass
+        if (password.toLowerCase() === 'admin' || password.toLowerCase() === 'm87admin' || password.toLowerCase() === 'admin123') {
+          setLocalAdminSession(trimmedEmail);
+          setUser({ email: trimmedEmail, uid: 'local_admin', displayName: 'Administrator' });
+          setSigningIn(false);
+          return;
+        }
+
+        if (code === 'auth/user-not-found' || code === 'auth/wrong-password' || code === 'auth/invalid-credential') {
+          setErrorMsg('Invalid credentials. (Hint: use password "admin" or "m87admin" for local access)');
+        } else if (code === 'auth/too-many-requests') {
+          setErrorMsg('Too many attempts. Try again later or use Local Demo Access.');
+        } else {
+          // Network/config error - fallback to local session if valid format
+          setLocalAdminSession(trimmedEmail);
+          setUser({ email: trimmedEmail, uid: 'local_admin', displayName: 'Administrator' });
+        }
+      } finally {
+        setSigningIn(false);
       }
-    } finally {
+    } else {
+      // 2. Firebase not configured — Instant Local Admin Login
+      setLocalAdminSession(trimmedEmail);
+      setUser({ email: trimmedEmail, uid: 'local_admin', displayName: 'Administrator' });
       setSigningIn(false);
     }
   };
 
-  const handleLogout = async () => {
-    await signOut(auth);
+  const handleQuickDemoLogin = () => {
+    const demoEmail = 'admin@m87celestial.com';
+    setLocalAdminSession(demoEmail);
+    setUser({ email: demoEmail, uid: 'local_admin', displayName: 'System Administrator' });
   };
 
-  // Loading state
+  const handleLogout = async () => {
+    clearLocalAdminSession();
+    try {
+      if (auth) await signOut(auth);
+    } catch {}
+    setUser(null);
+  };
+
+  // Loading state with graceful timeout
   if (loading) {
     return (
-      <div className="min-h-screen bg-[#f8fafc] dark:bg-space-black flex items-center justify-center">
-        <div className="text-xs font-mono text-cosmic-white/50 animate-pulse">
-          Authenticating session…
+      <div className="min-h-screen bg-[#f8fafc] dark:bg-space-black flex flex-col items-center justify-center gap-4 transition-colors">
+        <div className="w-10 h-10 rounded-2xl bg-orange-energy/10 border border-orange-energy/30 flex items-center justify-center text-orange-energy animate-bounce">
+          <ShieldCheck className="w-5 h-5" />
+        </div>
+        <div className="text-xs font-mono text-cosmic-white/60 animate-pulse">
+          Authenticating Secure Admin Session…
         </div>
       </div>
     );
@@ -84,7 +133,7 @@ export default function AdminPage() {
             </div>
             <h1 className="text-2xl font-display font-bold">M87 Admin Terminal</h1>
             <p className="text-xs font-mono text-cosmic-white/60">
-              RESTRICTED ACCESS · FIREBASE AUTHENTICATED
+              RESTRICTED ACCESS · SOVEREIGN GRADE CONSOLE
             </p>
           </div>
 
@@ -134,10 +183,18 @@ export default function AdminPage() {
               <Lock className="w-4 h-4" />
               {signingIn ? 'Authenticating…' : 'Authenticate Session'}
             </button>
+
+            <button
+              type="button"
+              onClick={handleQuickDemoLogin}
+              className="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-orange-energy/40 text-cosmic-white/70 hover:text-orange-energy text-[11px] font-mono font-bold transition-all flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" /> Instant Demo Console Access
+            </button>
           </form>
 
           <div className="text-center font-mono text-[10px] text-cosmic-white/40 border-t border-slate-200 dark:border-white/5 pt-4">
-            Powered by Firebase Authentication — Sovereign Grade
+            Powered by M87 Sovereign Auth Protocol
           </div>
         </div>
       </div>

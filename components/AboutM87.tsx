@@ -1,5 +1,6 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { 
   Bot, 
   Globe, 
@@ -12,8 +13,16 @@ import {
   TrendingUp,
   Award
 } from 'lucide-react';
+import { subscribeSiteConfig, DEFAULT_SITE_CONFIG } from '@/lib/firestore';
+import type { SiteConfig } from '@/lib/firestore';
 
 export default function AboutM87() {
+  const [siteConfig, setSiteConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
+
+  useEffect(() => {
+    const unsub = subscribeSiteConfig(setSiteConfig);
+    return () => unsub();
+  }, []);
   const stats = [
     {
       value: '250+',
@@ -59,7 +68,7 @@ export default function AboutM87() {
           </h2>
           <div className="h-[2px] w-32 bg-orange-energy" />
           <p className="text-cosmic-white/70 text-lg md:text-xl font-sans max-w-3xl leading-relaxed">
-            M87 Celestial is a high-sophistication technology engineering firm. We bridge the gap between deep AI research and scalable production software—delivering autonomous agent workflows, luxury web SaaS, native mobile applications, and resilient smart city infrastructure.
+            {siteConfig.companyMission || 'M87 Celestial is a high-sophistication technology engineering firm. We bridge the gap between deep AI research and scalable production software—delivering autonomous agent workflows, luxury web SaaS, native mobile applications, and resilient smart city infrastructure.'}
           </p>
         </div>
 

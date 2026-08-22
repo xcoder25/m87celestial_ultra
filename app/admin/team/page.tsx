@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { signOut } from 'firebase/auth';
-import { auth, onSafeAuthStateChanged, isFirebaseConfigured } from '@/lib/firebase';
+import { auth, onSafeAuthStateChanged, isFirebaseConfigured, clearLocalAdminSession } from '@/lib/firebase';
 import {
   addTeamMember,
   updateTeamMember,
@@ -26,16 +26,17 @@ import {
   Loader2,
   Upload,
   ImageIcon,
+  ShieldCheck
 } from 'lucide-react';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import AdminHeader from '@/components/admin/AdminHeader';
 
 const COLOR_OPTIONS = [
   { label: 'Orange', value: 'orange', class: 'from-orange-500/20 to-purple-600/20 border-orange-500/30 text-orange-500' },
-  { label: 'Blue',   value: 'blue',   class: 'from-blue-500/20 to-cyan-500/20 border-blue-500/30 text-blue-500' },
-  { label: 'Amber',  value: 'amber',  class: 'from-amber-500/20 to-orange-600/20 border-amber-500/30 text-amber-500' },
-  { label: 'Emerald',value: 'emerald',class: 'from-emerald-500/20 to-teal-600/20 border-emerald-500/30 text-emerald-500' },
-  { label: 'Rose',   value: 'rose',   class: 'from-rose-500/20 to-pink-600/20 border-rose-500/30 text-rose-500' },
+  { label: 'Blue', value: 'blue', class: 'from-blue-500/20 to-cyan-500/20 border-blue-500/30 text-blue-500' },
+  { label: 'Amber', value: 'amber', class: 'from-amber-500/20 to-orange-600/20 border-amber-500/30 text-amber-500' },
+  { label: 'Emerald', value: 'emerald', class: 'from-emerald-500/20 to-teal-600/20 border-emerald-500/30 text-emerald-500' },
+  { label: 'Rose', value: 'rose', class: 'from-rose-500/20 to-pink-600/20 border-rose-500/30 text-rose-500' },
   { label: 'Indigo', value: 'indigo', class: 'from-indigo-500/20 to-violet-600/20 border-indigo-500/30 text-indigo-500' },
 ];
 
@@ -48,7 +49,7 @@ export default function AdminTeamPage() {
   const [userEmail, setUserEmail] = useState('');
   const [authLoading, setAuthLoading] = useState(true);
 
-  const [members, setMembers] = useState<TeamMember[]>([]);
+  const [members, setMembers] = useState<TeamMember[]>(INITIAL_TEAM_MEMBERS);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
@@ -60,9 +61,13 @@ export default function AdminTeamPage() {
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
+    const safetyTimer = setTimeout(() => {
+      setAuthLoading(false);
+    }, 1200);
+
     const unsub = onSafeAuthStateChanged((u) => {
+      clearTimeout(safetyTimer);
       if (!u) {
-        // if firebase is unconfigured, allow guest preview or redirect
         if (isFirebaseConfigured) {
           router.push('/admin');
           return;
@@ -71,17 +76,33 @@ export default function AdminTeamPage() {
       setUserEmail(u?.email ?? 'admin@m87celestial.com');
       setAuthLoading(false);
     });
-    return () => unsub();
+
+    return () => {
+      clearTimeout(safetyTimer);
+      unsub();
+    };
   }, [router]);
 
-  // Real-time Firestore subscription
+  // Real-time Firestore subscription with local default fallback
   useEffect(() => {
     if (authLoading) return;
-    const unsub = subscribeTeamMembers(setMembers);
+    const unsub = subscribeTeamMembers((data) => {
+      if (data && data.length > 0) {
+        setMembers(data);
+      } else {
+        setMembers(INITIAL_TEAM_MEMBERS);
+      }
+    });
     return () => unsub();
   }, [authLoading]);
 
-  const handleLogout = async () => { await signOut(auth); router.push('/admin'); };
+  const handleLogout = async () => {
+    clearLocalAdminSession();
+    try {
+      if (auth) await signOut(auth);
+    } catch { }
+    router.push('/admin');
+  };
 
   const openAdd = () => {
     setEditingId(null);
@@ -114,34 +135,53 @@ export default function AdminTeamPage() {
     setPhotoPreview(URL.createObjectURL(file));
   };
 
+  const handleRemovePhoto = () => {
+    setPhotoFile(null);
+    setPhotoPreview('');
+    setForm(f => ({ ...f, photoUrl: '' }));
+  };
+
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
     setSaving(true);
     const colorObj = COLOR_OPTIONS.find(c => c.value === form.color) ?? COLOR_OPTIONS[0];
+    let activePhotoUrl = form.photoUrl || '';
+
+    // If a new photo file was chosen, upload it
+    if (photoFile) {
+      try {
+        setUploadProgress(10);
+        activePhotoUrl = await uploadTeamPhoto(editingId || `new_${Date.now()}`, photoFile, setUploadProgress);
+      } catch (err) {
+        console.warn('Photo upload fallback:', err);
+      }
+    }
+
     const data: Partial<TeamMember> = {
-      name: form.name, role: form.role, bio: form.bio,
+      name: form.name,
+      role: form.role,
+      bio: form.bio,
       initials: (form.initials || form.name.slice(0, 2)).toUpperCase().slice(0, 2),
       avatarBg: colorObj.class,
-      email: form.email, linkedin: form.linkedin, twitter: form.twitter,
+      email: form.email,
+      linkedin: form.linkedin,
+      twitter: form.twitter,
+      photoUrl: activePhotoUrl,
     };
+
     try {
-      let docId = editingId;
       if (editingId) {
         await updateTeamMember(editingId, data);
+        setMembers(prev => prev.map(m => m.id === editingId ? { ...m, ...data } : m));
       } else {
-        docId = await addTeamMember({ ...data, order: members.length } as any);
-      }
-      // Upload photo if selected
-      if (photoFile && docId) {
-        setUploadProgress(0);
-        const url = await uploadTeamPhoto(docId, photoFile, setUploadProgress);
-        await updateTeamMember(docId, { photoUrl: url });
+        const docId = await addTeamMember({ ...data, order: members.length } as any);
+        setMembers(prev => [...prev, { id: docId, ...data } as TeamMember]);
       }
       setSavedSuccess(true);
       setTimeout(() => setSavedSuccess(false), 3000);
       setIsModalOpen(false);
     } catch (err) {
-      console.error(err);
+      console.error('Failed to save team member:', err);
     } finally {
       setSaving(false);
       setUploadProgress(0);
@@ -150,7 +190,7 @@ export default function AdminTeamPage() {
 
   const handleDelete = async (id: string) => {
     if (!confirm('Remove this team member from Firestore?')) return;
-    await deleteTeamPhoto(id).catch(() => {});
+    await deleteTeamPhoto(id).catch(() => { });
     await deleteTeamMember(id);
   };
 
@@ -164,7 +204,18 @@ export default function AdminTeamPage() {
     setSaving(false);
   };
 
-  if (authLoading) return null;
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#f8fafc] dark:bg-space-black flex flex-col items-center justify-center gap-4 transition-colors">
+        <div className="w-10 h-10 rounded-2xl bg-orange-energy/10 border border-orange-energy/30 flex items-center justify-center text-orange-energy animate-pulse">
+          <ShieldCheck className="w-5 h-5" />
+        </div>
+        <div className="text-xs font-mono text-cosmic-white/60">
+          Loading Team Console…
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-[#f8fafc] dark:bg-space-black text-cosmic-white flex transition-colors">
@@ -238,47 +289,59 @@ export default function AdminTeamPage() {
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1.5 col-span-2">
                   <label className="text-cosmic-white/70 block uppercase text-[10px]">Full Name *</label>
-                  <input type="text" value={form.name} onChange={e => setForm(f => ({...f, name: e.target.value}))} required placeholder="e.g. Rotimi Adeyemi" className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white focus:outline-none focus:border-orange-energy" />
+                  <input type="text" value={form.name} onChange={e => setForm(f => ({ ...f, name: e.target.value }))} required placeholder="e.g. Rotimi Adeyemi" className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white focus:outline-none focus:border-orange-energy" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-cosmic-white/70 block uppercase text-[10px]">Initials</label>
-                  <input type="text" maxLength={2} value={form.initials} onChange={e => setForm(f => ({...f, initials: e.target.value}))} placeholder="RA" className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white uppercase focus:outline-none focus:border-orange-energy" />
+                  <input type="text" maxLength={2} value={form.initials} onChange={e => setForm(f => ({ ...f, initials: e.target.value }))} placeholder="RA" className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white uppercase focus:outline-none focus:border-orange-energy" />
                 </div>
                 <div className="space-y-1.5">
                   <label className="text-cosmic-white/70 block uppercase text-[10px]">Avatar Color</label>
-                  <select value={form.color} onChange={e => setForm(f => ({...f, color: e.target.value}))} className="w-full bg-slate-50 dark:bg-space-black border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white focus:outline-none focus:border-orange-energy">
+                  <select value={form.color} onChange={e => setForm(f => ({ ...f, color: e.target.value }))} className="w-full bg-slate-50 dark:bg-space-black border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white focus:outline-none focus:border-orange-energy">
                     {COLOR_OPTIONS.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
                   </select>
                 </div>
               </div>
               <div className="space-y-1.5">
                 <label className="text-cosmic-white/70 block uppercase text-[10px]">Role / Title *</label>
-                <input type="text" value={form.role} onChange={e => setForm(f => ({...f, role: e.target.value}))} required placeholder="e.g. Chief Executive Officer" className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white focus:outline-none focus:border-orange-energy" />
+                <input type="text" value={form.role} onChange={e => setForm(f => ({ ...f, role: e.target.value }))} required placeholder="e.g. Chief Executive Officer" className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white focus:outline-none focus:border-orange-energy" />
               </div>
               <div className="space-y-1.5">
                 <label className="text-cosmic-white/70 block uppercase text-[10px]">Short Biography *</label>
-                <textarea value={form.bio} onChange={e => setForm(f => ({...f, bio: e.target.value}))} required rows={3} placeholder="Brief background and area of focus..." className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white focus:outline-none focus:border-orange-energy font-sans text-xs" />
+                <textarea value={form.bio} onChange={e => setForm(f => ({ ...f, bio: e.target.value }))} required rows={3} placeholder="Brief background and area of focus..." className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2.5 px-3.5 text-cosmic-white focus:outline-none focus:border-orange-energy font-sans text-xs" />
               </div>
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
                   <label className="text-cosmic-white/70 block uppercase text-[9px]">Email</label>
-                  <input type="email" value={form.email} onChange={e => setForm(f => ({...f, email: e.target.value}))} placeholder="email@m87.com" className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2 px-3 text-cosmic-white text-xs" />
+                  <input type="email" value={form.email} onChange={e => setForm(f => ({ ...f, email: e.target.value }))} placeholder="email@m87.com" className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2 px-3 text-cosmic-white text-xs" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-cosmic-white/70 block uppercase text-[9px]">LinkedIn</label>
-                  <input type="url" value={form.linkedin} onChange={e => setForm(f => ({...f, linkedin: e.target.value}))} placeholder="https://..." className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2 px-3 text-cosmic-white text-xs" />
+                  <input type="url" value={form.linkedin} onChange={e => setForm(f => ({ ...f, linkedin: e.target.value }))} placeholder="https://..." className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2 px-3 text-cosmic-white text-xs" />
                 </div>
                 <div className="space-y-1">
                   <label className="text-cosmic-white/70 block uppercase text-[9px]">Twitter / X</label>
-                  <input type="url" value={form.twitter} onChange={e => setForm(f => ({...f, twitter: e.target.value}))} placeholder="https://..." className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2 px-3 text-cosmic-white text-xs" />
+                  <input type="url" value={form.twitter} onChange={e => setForm(f => ({ ...f, twitter: e.target.value }))} placeholder="https://..." className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2 px-3 text-cosmic-white text-xs" />
                 </div>
               </div>
 
               {/* Photo Upload Section */}
-              <div className="space-y-2 border-t border-slate-200 dark:border-white/10 pt-4">
-                <label className="text-cosmic-white/70 block uppercase text-[10px]">Profile Picture</label>
+              <div className="space-y-3 border-t border-slate-200 dark:border-white/10 pt-4">
+                <div className="flex items-center justify-between">
+                  <label className="text-cosmic-white/70 block uppercase text-[10px]">Profile Picture (Firestore / Storage)</label>
+                  {(photoPreview || form.photoUrl) && (
+                    <button
+                      type="button"
+                      onClick={handleRemovePhoto}
+                      className="text-[10px] text-red-500 hover:underline flex items-center gap-1 cursor-pointer"
+                    >
+                      <Trash2 className="w-3 h-3" /> Remove Photo
+                    </button>
+                  )}
+                </div>
+
                 <div className="flex items-center gap-4">
-                  <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center">
+                  <div className="relative w-16 h-16 rounded-2xl overflow-hidden bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 flex items-center justify-center shrink-0">
                     {photoPreview ? (
                       <img src={photoPreview} alt="Preview" className="w-full h-full object-cover" />
                     ) : (
@@ -291,7 +354,7 @@ export default function AdminTeamPage() {
                       onClick={() => fileInputRef.current?.click()}
                       className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 text-[11px] hover:bg-slate-200 dark:hover:bg-white/10 transition-colors flex items-center gap-2 cursor-pointer text-cosmic-white font-bold"
                     >
-                      <Upload className="w-3.5 h-3.5" /> Select Image
+                      <Upload className="w-3.5 h-3.5" /> Upload Photo File
                     </button>
                     <input
                       type="file"
@@ -300,13 +363,28 @@ export default function AdminTeamPage() {
                       accept="image/*"
                       className="hidden"
                     />
-                    <p className="text-[10px] text-cosmic-white/50">Recommended: Square JPEG/PNG. Uploads to Firebase Storage.</p>
+                    <p className="text-[10px] text-cosmic-white/50">Square JPEG/PNG/WebP. Uploads and saves into Firestore instantly.</p>
                   </div>
                 </div>
+
+                <div className="space-y-1">
+                  <label className="text-[9px] text-cosmic-white/50 block uppercase">Or Enter Direct Image URL</label>
+                  <input
+                    type="url"
+                    value={form.photoUrl}
+                    onChange={e => {
+                      setForm(f => ({ ...f, photoUrl: e.target.value }));
+                      setPhotoPreview(e.target.value);
+                    }}
+                    placeholder="https://images.unsplash.com/..."
+                    className="w-full bg-slate-50 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-xl py-2 px-3 text-cosmic-white text-xs font-mono"
+                  />
+                </div>
+
                 {uploadProgress > 0 && (
                   <div className="w-full space-y-1 mt-2">
                     <div className="flex justify-between text-[10px] font-mono text-orange-energy">
-                      <span>Uploading to Firebase Storage...</span>
+                      <span>Syncing asset to Firebase Storage &amp; Firestore...</span>
                       <span>{uploadProgress}%</span>
                     </div>
                     <div className="w-full bg-slate-200 dark:bg-white/10 h-1.5 rounded-full overflow-hidden">

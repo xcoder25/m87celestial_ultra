@@ -24,7 +24,7 @@ import { motion } from 'motion/react';
 import Header from '@/components/Header';
 import M87BlackHoleCanvas from '@/components/M87BlackHoleCanvas';
 import ServicesMatrix from '@/components/ServicesMatrix';
-import AIArchitectureStudio from '@/components/AIArchitectureStudio';
+
 import DeviceShowcase from '@/components/DeviceShowcase';
 import Solutions from '@/components/Solutions';
 import ProjectEstimator from '@/components/ProjectEstimator';
@@ -187,8 +187,6 @@ export default function Home() {
         {/* 1. Core 4 Technological Pillars */}
         <ServicesMatrix />
 
-        {/* 2. Interactive AI & App Architecture Studio */}
-        <AIArchitectureStudio />
 
         {/* 3. Cross-Platform Multi-Device Showcase */}
         <DeviceShowcase />

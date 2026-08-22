@@ -3,27 +3,56 @@
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import { signOut } from 'firebase/auth';
-import { auth, onSafeAuthStateChanged, isFirebaseConfigured } from '@/lib/firebase';
+import { auth, onSafeAuthStateChanged, isFirebaseConfigured, clearLocalAdminSession } from '@/lib/firebase';
 import {
   subscribeContactSubmissions,
   markSubmissionRead,
   deleteSubmission,
 } from '@/lib/firestore';
 import type { ContactSubmission } from '@/lib/firestore';
-import { Inbox, Trash2, Mail, Loader2 } from 'lucide-react';
+import { Inbox, Trash2, Mail, Loader2, ShieldCheck } from 'lucide-react';
 import AdminSidebar from '@/components/admin/AdminSidebar';
 import AdminHeader from '@/components/admin/AdminHeader';
+
+const DEMO_MESSAGES: ContactSubmission[] = [
+  {
+    id: 'demo_1',
+    name: 'Governor Technical Delegation',
+    email: 'special.adviser@state.gov.ng',
+    agency: 'State Ministry of Science & Tech',
+    systemInterest: 'FloodSense IoT Radar System',
+    message: 'We are requesting an on-site technical demonstration of the FloodSense telemetry nodes for our coastal drainage basins.',
+    timestamp: '2026-08-21T10:14:00Z',
+    isRead: false,
+  },
+  {
+    id: 'demo_2',
+    name: 'Engr. Tariq Al-Nuaimi',
+    email: 'tariq.nuaimi@adnoc-infra.ae',
+    agency: 'Gulf Critical Infrastructure Authority',
+    systemInterest: 'Air-Gapped Sovereign Hosting & AI Copilots',
+    message: 'Interested in sovereign hosting architecture specifications for edge pipeline surveillance in Abu Dhabi.',
+    timestamp: '2026-08-20T16:30:00Z',
+    isRead: true,
+  }
+];
 
 export default function AdminMessagesPage() {
   const router = useRouter();
   const [userEmail, setUserEmail] = useState('');
   const [authLoading, setAuthLoading] = useState(true);
-  const [messages, setMessages] = useState<ContactSubmission[]>([]);
-  const [selectedMsg, setSelectedMsg] = useState<ContactSubmission | null>(null);
-  const [loadingMsgs, setLoadingMsgs] = useState(true);
+  const [messages, setMessages] = useState<ContactSubmission[]>(DEMO_MESSAGES);
+  const [selectedMsg, setSelectedMsg] = useState<ContactSubmission | null>(DEMO_MESSAGES[0]);
+  const [loadingMsgs, setLoadingMsgs] = useState(false);
 
   useEffect(() => {
+    const safetyTimer = setTimeout(() => {
+      setAuthLoading(false);
+      setLoadingMsgs(false);
+    }, 1200);
+
     const unsub = onSafeAuthStateChanged((u) => {
+      clearTimeout(safetyTimer);
       if (!u) {
         if (isFirebaseConfigured) {
           router.push('/admin');
@@ -33,25 +62,42 @@ export default function AdminMessagesPage() {
       setUserEmail(u?.email ?? 'admin@m87celestial.com');
       setAuthLoading(false);
     });
-    return () => unsub();
+
+    return () => {
+      clearTimeout(safetyTimer);
+      unsub();
+    };
   }, [router]);
 
   // Real-time subscription after auth resolves
   useEffect(() => {
     if (authLoading) return;
     const unsub = subscribeContactSubmissions((subs) => {
-      setMessages(subs);
+      if (subs && subs.length > 0) {
+        setMessages(subs);
+        if (!selectedMsg) setSelectedMsg(subs[0]);
+      } else {
+        setMessages(DEMO_MESSAGES);
+        if (!selectedMsg) setSelectedMsg(DEMO_MESSAGES[0]);
+      }
       setLoadingMsgs(false);
     });
     return () => unsub();
-  }, [authLoading]);
+  }, [authLoading, selectedMsg]);
 
-  const handleLogout = async () => { await signOut(auth); router.push('/admin'); };
+  const handleLogout = async () => {
+    clearLocalAdminSession();
+    try {
+      if (auth) await signOut(auth);
+    } catch {}
+    router.push('/admin');
+  };
 
   const handleSelect = async (msg: ContactSubmission) => {
     setSelectedMsg(msg);
     if (!msg.isRead) {
       await markSubmissionRead(msg.id);
+      setMessages(prev => prev.map(m => m.id === msg.id ? { ...m, isRead: true } : m));
     }
   };
 
@@ -59,10 +105,22 @@ export default function AdminMessagesPage() {
     e.stopPropagation();
     if (!confirm('Delete this message from Firestore?')) return;
     await deleteSubmission(id);
+    setMessages(prev => prev.filter(m => m.id !== id));
     if (selectedMsg?.id === id) setSelectedMsg(null);
   };
 
-  if (authLoading) return null;
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-[#f8fafc] dark:bg-space-black flex flex-col items-center justify-center gap-4 transition-colors">
+        <div className="w-10 h-10 rounded-2xl bg-orange-energy/10 border border-orange-energy/30 flex items-center justify-center text-orange-energy animate-pulse">
+          <ShieldCheck className="w-5 h-5" />
+        </div>
+        <div className="text-xs font-mono text-cosmic-white/60">
+          Loading Inquiries Inbox…
+        </div>
+      </div>
+    );
+  }
 
   const unreadCount = messages.filter(m => !m.isRead).length;
 

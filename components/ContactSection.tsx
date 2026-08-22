@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { 
   Building2, 
   Mail, 
@@ -17,6 +17,8 @@ import {
   Smartphone,
   Cpu
 } from 'lucide-react';
+import { subscribeSiteConfig, DEFAULT_SITE_CONFIG } from '@/lib/firestore';
+import type { SiteConfig } from '@/lib/firestore';
 
 interface ContactNode {
   city: string;
@@ -26,34 +28,29 @@ interface ContactNode {
   coords: string;
 }
 
-const OFFICE_NODES: ContactNode[] = [
-  {
+export default function ContactSection() {
+  const [siteConfig, setSiteConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
+  const [selectedOffice, setSelectedOffice] = useState<ContactNode>({
     city: 'Lagos',
     region: 'West Africa Office',
-    address: 'Adetokunbo Ademola St, Victoria Island, Lagos, Nigeria',
-    phone: '+234 706 653 8818',
+    address: DEFAULT_SITE_CONFIG.lagosAddress,
+    phone: DEFAULT_SITE_CONFIG.phone,
     coords: '6.4281° N, 3.4219° E',
-  },
-  {
-    city: 'Abu Dhabi',
-    region: 'Gulf & Energy Node',
-    address: 'Al Maryah Island, Al Sila Tower, Abu Dhabi, UAE',
-    phone: '+971 (2) 612-8700',
-    coords: '24.5025° N, 54.3881° E',
-  },
-  {
-    city: 'London',
-    region: 'European Operations Node',
-    address: 'One Canada Square, Canary Wharf, London, UK',
-    phone: '+44 (20) 7183-8700',
-    coords: '51.5048° N, 0.0195° W',
-  }
-];
-
-export default function ContactSection() {
-  const [selectedOffice, setSelectedOffice] = useState<ContactNode>(OFFICE_NODES[0]);
+  });
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [isDownloading, setIsDownloading] = useState(false);
+
+  useEffect(() => {
+    const unsub = subscribeSiteConfig((cfg) => {
+      setSiteConfig(cfg);
+      setSelectedOffice(prev => ({
+        ...prev,
+        address: cfg.lagosAddress || prev.address,
+        phone: cfg.phone || prev.phone,
+      }));
+    });
+    return () => unsub();
+  }, []);
 
   const [formData, setFormData] = useState({
     name: '',
@@ -95,8 +92,12 @@ export default function ContactSection() {
     setIsDownloading(true);
     setTimeout(() => {
       setIsDownloading(false);
-      alert('Securely downloaded: M87_Celestial_Technology_Architecture_2026.pdf (5.2MB)');
-    }, 2000);
+      if (siteConfig.whitepaperUrl) {
+        window.open(siteConfig.whitepaperUrl, '_blank');
+      } else {
+        alert('Downloading default: ' + (siteConfig.whitepaperTitle || 'M87_Celestial_Technology_Architecture_2026.pdf'));
+      }
+    }, 1000);
   };
 
   return (
@@ -295,7 +296,7 @@ export default function ContactSection() {
                   [ENTERPRISE DOSSIER]
                 </span>
                 <h4 className="text-lg font-bold font-display text-cosmic-white">
-                  M87 Engineering Architecture Whitepaper 2026
+                  {siteConfig.whitepaperTitle || 'M87 Engineering Architecture Whitepaper 2026'}
                 </h4>
                 <p className="text-xs text-cosmic-white/70">
                   Comprehensive 48-page technical dossier covering LLM pipelines, Next.js edge caching benchmarks, and FloodSense sensor telemetry specs.

@@ -1,7 +1,10 @@
 'use client';
 
+import { useState, useEffect } from 'react';
 import { ArrowUp, Mail, Phone, MapPin, Sparkles, Bot, Globe, Smartphone, Cpu, ShieldCheck } from 'lucide-react';
 import { useTheme } from '@/context/ThemeContext';
+import { subscribeSiteConfig, DEFAULT_SITE_CONFIG } from '@/lib/firestore';
+import type { SiteConfig } from '@/lib/firestore';
 
 const WHATSAPP_URL = 'https://wa.me/2347066538818?text=Hello%20M87%20Intelligence%2C%20I%20would%20like%20to%20inquire%20about%20your%20services.';
 
@@ -15,6 +18,12 @@ function WhatsAppIcon({ className }: { className?: string }) {
 
 export default function Footer() {
   const { theme } = useTheme();
+  const [siteConfig, setSiteConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
+
+  useEffect(() => {
+    const unsub = subscribeSiteConfig(setSiteConfig);
+    return () => unsub();
+  }, []);
 
   const handleScrollTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -34,7 +43,7 @@ export default function Footer() {
           {/* M87 Logo */}
           <div className="relative w-36 h-36 rounded-full overflow-hidden border border-slate-300 dark:border-white/10 mb-8 shadow-2xl group">
             <img 
-              src={theme === 'dark' ? '/m87light.jpg' : '/m87deep.jpg'} 
+              src={siteConfig.logoUrl || (theme === 'dark' ? '/m87light.jpg' : '/m87deep.jpg')} 
               alt="M87 Intelligence Logo" 
               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" 
             />
@@ -103,7 +112,7 @@ export default function Footer() {
           <div className="space-y-4">
             <h4 className="text-xs font-mono text-orange-energy tracking-widest uppercase font-bold">SOVEREIGN TECH &amp; LABS</h4>
             <ul className="text-xs text-cosmic-white/70 space-y-2 font-mono">
-              <li><a href="/#architecture-studio" className="hover:text-orange-energy transition-colors">Architecture Simulation Lab</a></li>
+
               <li><a href="/#estimator" className="hover:text-orange-energy transition-colors">Project Scope &amp; Cost Estimator</a></li>
               <li><a href="/solutions" className="hover:text-orange-energy transition-colors">Air-Gapped Sovereign Hosting</a></li>
               <li><a href="/education" className="text-orange-energy hover:text-orange-energy/80 font-bold transition-colors">AI &amp; Robotics Education ↗</a></li>
@@ -117,17 +126,17 @@ export default function Footer() {
             <div className="text-xs text-cosmic-white/70 space-y-2.5">
               <div className="flex items-center gap-2.5">
                 <Mail className="w-4 h-4 text-cosmic-white/40 shrink-0" />
-                <a href="mailto:m87celestial@gmail.com" className="hover:text-orange-energy transition-colors">m87celestial@gmail.com</a>
+                <a href={`mailto:${siteConfig.email}`} className="hover:text-orange-energy transition-colors">{siteConfig.email}</a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-cosmic-white/40 shrink-0" />
-                <a href="tel:+2347066538818" className="hover:text-orange-energy transition-colors">+234 706 653 8818</a>
+                <a href={`tel:${siteConfig.phone}`} className="hover:text-orange-energy transition-colors">{siteConfig.phone}</a>
               </div>
               <div className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-cosmic-white/40 shrink-0 mt-0.5" />
                 <div>
                   <p className="font-bold text-cosmic-white font-mono">Lagos &amp; Abu Dhabi</p>
-                  <p className="text-[11px]">Victoria Island, Lagos • Al Maryah, UAE</p>
+                  <p className="text-[11px]">{siteConfig.lagosAddress}</p>
                 </div>
               </div>
               <div className="flex items-center gap-1.5 p-2 rounded-xl bg-slate-200/50 dark:bg-white/[0.02] border border-slate-200 dark:border-white/5 text-[10px] text-orange-energy font-mono">

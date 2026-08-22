@@ -5,7 +5,8 @@ import Footer from '@/components/Footer';
 import AboutM87 from '@/components/AboutM87';
 import TeamSection from '@/components/TeamSection';
 import M87Chatbot from '@/components/M87Chatbot';
-import { ShieldCheck, MapPin, Globe, Award, ArrowRight, Building, CheckCircle2 } from 'lucide-react';
+import { ShieldCheck, MapPin, ArrowRight } from 'lucide-react';
+
 
 export default function AboutPage() {
   const globalNodes = [

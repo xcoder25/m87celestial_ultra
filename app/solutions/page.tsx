@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 import M87Chatbot from '@/components/M87Chatbot';
 import Solutions from '@/components/Solutions';
 import ServicesMatrix from '@/components/ServicesMatrix';
-import AIArchitectureStudio from '@/components/AIArchitectureStudio';
+
 import DeviceShowcase from '@/components/DeviceShowcase';
 import ProjectEstimator from '@/components/ProjectEstimator';
 import { 
@@ -97,8 +97,6 @@ export default function SolutionsPage() {
           {/* 4 Pillars of Engineering */}
           <ServicesMatrix />
 
-          {/* Architecture Simulator */}
-          <AIArchitectureStudio />
 
           {/* Cross Platform Device Showcase */}
           <DeviceShowcase />

@@ -94,6 +94,9 @@ export default function TeamSection() {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    // Safety timeout — always stop loading after 3 seconds regardless of Firestore
+    const safetyTimer = setTimeout(() => setLoading(false), 3000);
+
     // Subscribe to real-time Firestore updates
     const unsubscribe = subscribeTeamMembers((firestoreMembers) => {
       if (firestoreMembers.length > 0) {
@@ -103,10 +106,15 @@ export default function TeamSection() {
         setMembers(INITIAL_TEAM_MEMBERS);
       }
       setLoading(false);
+      clearTimeout(safetyTimer);
     });
 
-    return () => unsubscribe();
+    return () => {
+      clearTimeout(safetyTimer);
+      unsubscribe();
+    };
   }, []);
+
 
   return (
     <section id="team" className="py-24 relative overflow-hidden bg-slate-50 dark:bg-space-black border-t border-slate-200/80 dark:border-white/5 transition-colors">

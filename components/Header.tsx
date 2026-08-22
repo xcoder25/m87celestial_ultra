@@ -4,10 +4,13 @@ import { useState, useEffect } from 'react';
 import { Menu, X, ArrowRight, ShieldCheck, Sun, Moon, Sparkles, Bot, Globe, Smartphone, Calculator } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTheme } from '@/context/ThemeContext';
+import { subscribeSiteConfig, DEFAULT_SITE_CONFIG } from '@/lib/firestore';
+import type { SiteConfig } from '@/lib/firestore';
 
 export default function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [siteConfig, setSiteConfig] = useState<SiteConfig>(DEFAULT_SITE_CONFIG);
   const { theme, toggleTheme } = useTheme();
   const pathname = usePathname();
   const router = useRouter();
@@ -20,10 +23,15 @@ export default function Header() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    const unsub = subscribeSiteConfig(setSiteConfig);
+    return () => unsub();
+  }, []);
+
   const menuItems = [
     { label: 'Home', href: '/' },
     { label: 'Capabilities', href: '/solutions' },
-    { label: 'Architecture Lab', href: '/#architecture-studio' },
+
     { label: 'Estimator', href: '/#estimator' },
     { label: 'Education', href: '/education' },
     { label: 'About', href: '/about' },
@@ -72,7 +80,7 @@ export default function Header() {
           >
             <div className="relative w-9 h-9 rounded-full overflow-hidden border border-slate-200 dark:border-white/10 group-hover:border-orange-energy/50 transition-all duration-500 shadow-md shrink-0">
               <img 
-                src={theme === 'dark' ? '/m87light.jpg' : '/m87deep.jpg'} 
+                src={siteConfig.logoUrl || (theme === 'dark' ? '/m87light.jpg' : '/m87deep.jpg')} 
                 alt="M87 Intelligence Logo" 
                 className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" 
               />

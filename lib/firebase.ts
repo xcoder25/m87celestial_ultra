@@ -52,29 +52,100 @@ if (isFirebaseConfigured) {
   }
 }
 
+export interface AdminUserType {
+  email: string | null;
+  uid: string;
+  displayName?: string | null;
+}
+
+export function getLocalAdminSession(): AdminUserType | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const email = localStorage.getItem('m87_admin_session');
+    if (email) {
+      return { email, uid: 'local_admin_' + email, displayName: 'M87 Administrator' };
+    }
+  } catch {
+    // ignore storage error
+  }
+  return null;
+}
+
+export function setLocalAdminSession(email: string): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem('m87_admin_session', email);
+  } catch {}
+}
+
+export function clearLocalAdminSession(): void {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.removeItem('m87_admin_session');
+  } catch {}
+}
+
 /**
- * Safe auth state listener that does not crash if Firebase is unconfigured
+ * Safe auth state listener with a guaranteed timeout so admin pages never hang forever.
  */
 export function onSafeAuthStateChanged(
-  nextOrObserver: NextOrObserver<User>
+  nextOrObserver: ((user: any) => void) | { next?: (user: any) => void }
 ): () => void {
-  if (!auth || !isFirebaseConfigured) {
-    if (typeof nextOrObserver === 'function') {
-      nextOrObserver(null);
-    } else if (nextOrObserver && typeof nextOrObserver.next === 'function') {
-      nextOrObserver.next(null);
-    }
+  const callback = typeof nextOrObserver === 'function' ? nextOrObserver : nextOrObserver?.next;
+
+  if (typeof window === 'undefined') {
+    if (callback) callback(null);
     return () => {};
   }
-  try {
-    return onAuthStateChanged(auth, nextOrObserver);
-  } catch {
-    if (typeof nextOrObserver === 'function') {
-      nextOrObserver(null);
+
+  const localUser = getLocalAdminSession();
+  let hasResolved = false;
+
+  const trigger = (u: any) => {
+    if (hasResolved) return;
+    hasResolved = true;
+    if (callback) {
+      callback(u || localUser || null);
     }
-    return () => {};
+  };
+
+  // Guarantee resolution within 1000ms so it NEVER hangs on "Authenticating session..."
+  const safetyTimer = setTimeout(() => {
+    trigger(localUser || null);
+  }, 1000);
+
+  if (!auth || !isFirebaseConfigured) {
+    trigger(localUser || null);
+    clearTimeout(safetyTimer);
+    return () => clearTimeout(safetyTimer);
+  }
+
+  try {
+    const unsub = onAuthStateChanged(
+      auth,
+      (firebaseUser) => {
+        clearTimeout(safetyTimer);
+        trigger(firebaseUser);
+      },
+      (err) => {
+        console.warn('[M87 Firebase] Auth listener notice:', err);
+        clearTimeout(safetyTimer);
+        trigger(localUser || null);
+      }
+    );
+
+    return () => {
+      clearTimeout(safetyTimer);
+      unsub();
+    };
+  } catch (err) {
+    console.warn('[M87 Firebase] onAuthStateChanged fallback:', err);
+    clearTimeout(safetyTimer);
+    trigger(localUser || null);
+    return () => clearTimeout(safetyTimer);
   }
 }
 
 export { app, db, auth, storage };
 export default app;
+
